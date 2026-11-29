@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reporte Financiero: AV/SAV, Captación y Supervisor — Dashboard</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Pulso diario</title>
 
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +90,7 @@
                 <div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <span class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
-                            Seguimiento Online AV, SAV y Captación
+                            Pulso diario — Seguimiento Online AV, SAV y Captación
                         </span>
                         <span id="status-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                             Google Sheets • Conectando...
@@ -170,7 +173,7 @@
             </span>
 
             <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-                Reporte Financiero: AV/SAV, Captación y Supervisor
+                Pulso diario
             </h1>
             <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1">
                 Dashboard Captacion, AV/SAV
@@ -247,7 +250,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                DASHBOARD CAPTACION, AV/SAV • HOJA GESTIÓN PFIN (SALÓN) (FILA 15+)
+                                PULSO DIARIO • HOJA GESTIÓN PFIN (SALÓN) (FILA 15+)
                             </p>
                             <h1 id="av-header-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 AV/SAV Sucursal/Zona
@@ -327,7 +330,6 @@
 
             <!-- 4 TARJETAS KPI AV/SAV (AFECTADAS SOLO POR FILTRO ZONA) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
-                <!-- KPI 1: SUCURSAL MAYOR VENTA -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -339,7 +341,6 @@
                     <p id="av-kpi1-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Venta: $ 0 | Cumpl: 0.0%</p>
                 </article>
 
-                <!-- KPI 2: SUCURSAL CON MEJOR CUMPLIMIENTO -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-blue-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
@@ -351,7 +352,6 @@
                     <p id="av-kpi2-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cumpl: 0.0% | Venta: $ 0</p>
                 </article>
 
-                <!-- KPI 3: SUCURSAL CON MAS DERIVADOS -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
@@ -363,7 +363,6 @@
                     <p id="av-kpi3-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Derivados: 0 | % Tasa: 0.0%</p>
                 </article>
 
-                <!-- KPI 4: SUCURSAL CON MEJOR %TASA -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-indigo-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
@@ -376,7 +375,7 @@
                 </article>
             </section>
 
-            <!-- #5. TABLA POR ZONA: Detalle AV/SAV Zonas (FILAS 5 A 10, NO AFECTADA POR NINGÚN FILTRO) -->
+            <!-- #5. TABLA POR ZONA: Detalle AV/SAV Zonas -->
             <section id="section-av-zonas" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -414,7 +413,7 @@
                 </div>
             </section>
 
-            <!-- #6. TABLA POR SUCURSAL: Detalle AV/SAV Sucursal (SOLO AFECTADA POR FILTRO DE ZONA) -->
+            <!-- #6. TABLA POR SUCURSAL: Detalle AV/SAV Sucursal -->
             <section id="section-av-sucursal" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
@@ -476,7 +475,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                DASHBOARD CAPTACION, AV/SAV • HOJA GESTIÓN TARJETAS (SALÓN) (FILA 14+)
+                                PULSO DIARIO • HOJA GESTIÓN TARJETAS (SALÓN) (FILA 14+)
                             </p>
                             <h1 id="cap-header-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 Tarjetas Sucursal/Zona
@@ -556,7 +555,6 @@
 
             <!-- 4 TARJETAS KPI CAPTACIÓN (AFECTADAS SOLO POR FILTRO ZONA) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
-                <!-- KPI 1: SUCURSAL CON MAYOR CAPTA -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -568,7 +566,6 @@
                     <p id="cap-kpi1-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">N°: 0 | Cumpl: 0.0%</p>
                 </article>
 
-                <!-- KPI 2: SUCURSAL CON MEJOR CUMPLIMIENTO -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-blue-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
@@ -580,7 +577,6 @@
                     <p id="cap-kpi2-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cumpl: 0.0% | N°: 0</p>
                 </article>
 
-                <!-- KPI 3: SUCURSAL CON MAS VISITAS -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
@@ -592,7 +588,6 @@
                     <p id="cap-kpi3-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Ofertas TR: 0 | % Acept: 0.0%</p>
                 </article>
 
-                <!-- KPI 4: SUCURSAL CON MEJOR %ACEPTACIÓN -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-indigo-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
@@ -605,7 +600,7 @@
                 </article>
             </section>
 
-            <!-- #5. TABLA POR ZONA: Detalle CAPTAS Zonas (NO AFECTADA POR NINGÚN FILTRO) -->
+            <!-- #5. TABLA POR ZONA: Detalle CAPTAS Zonas -->
             <section id="section-cap-zonas" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -643,7 +638,7 @@
                 </div>
             </section>
 
-            <!-- #6. TABLA POR SUCURSAL: Detalle CAPTAS Sucursal (SOLO AFECTADA POR FILTRO DE ZONA) -->
+            <!-- #6. TABLA POR SUCURSAL: Detalle CAPTAS Sucursal -->
             <section id="section-cap-sucursal" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
@@ -705,7 +700,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                DASHBOARD CAPTACION, AV/SAV
+                                PULSO DIARIO • DASHBOARD CAPTACION, AV/SAV
                             </p>
                             <h1 id="header-supervisor-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 Reporte Financiero: SUPERVISOR
@@ -1052,7 +1047,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                DASHBOARD CAPTACION, AV/SAV • SEGUIMIENTO ASESORES SIN ACTIVACIÓN / SIN VENTA
+                                PULSO DIARIO • SEGUIMIENTO ASESORES SIN ACTIVACIÓN / SIN VENTA
                             </p>
                             <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 Detalle Vendedores en 0
@@ -1233,7 +1228,7 @@
         </main>
 
         <footer class="text-center text-xs text-slate-400 dark:text-slate-500 pt-1 pb-2">
-            Reporte Financiero: AV/SAV, Captación y Supervisor • Dashboard Captacion, AV/SAV • Fuente: <span id="footer-file-name">-</span>
+            Pulso diario • Dashboard Captacion, AV/SAV • Fuente: <span id="footer-file-name">-</span>
         </footer>
     </div>
 
@@ -1317,7 +1312,7 @@
                 .trim()
                 .toLowerCase()
                 .normalize('NFD')
-                .replace(/[̀-ͯ]/g, '')
+                .replace(/[\u0300-\u036f]/g, '')
                 .replace(/\s+/g, ' ');
         }
 
@@ -1343,22 +1338,19 @@
            ESTADO GLOBAL DE LA APLICACIÓN
            ========================================================================= */
         const AppState = {
-            activeTab: 'av-sav', // 'av-sav' | 'captacion' | 'supervisor' | 'vendedores-cero'
+            activeTab: 'av-sav',
             hasAnyData: false,
             fileName: '',
             lastLocalBuffer: null,
             lastLocalFileName: '',
 
-            // Datos Pestaña 1: AV/SAV ("Gestión PFIN (Salón)" desde fila 15 + filas 5..10 para zonas)
             avSavWorksheet: null,
             avSavRows: [],
             avZonaFilter: 'ALL',
 
-            // Datos Pestaña 2: Captación ("Gestión Tarjetas (Salón)" desde fila 14)
             captacionRows: [],
             capZonaFilter: 'ALL',
 
-            // Datos Pestaña 3: Vendedores / Supervisor ("Vendedores Salón")
             records: [],
             sucursalTotals: new Map(),
             zonaTotals: new Map(),
@@ -1369,7 +1361,6 @@
             corteLabel: '',
             hasDateColumn: false,
 
-            // Datos Pestaña 4: Vendedores en 0
             ceroFilters: {
                 zona: 'ALL',
                 sucursal: 'ALL',
@@ -1419,7 +1410,7 @@
                 return 0;
             }
 
-            str = str.replace(/[$%\s ]/g, '');
+            str = str.replace(/[$%\s\u00a0]/g, '');
             if (!str) return 0;
 
             if (/^[+-]?\d+([.,]\d+)?[eE][+-]?\d+$/.test(str)) {
@@ -1556,7 +1547,7 @@
         }
 
         /* =========================================================================
-           CONTROL DE PESTAÑAS (ORDEN: 1. AV/SAV, 2. CAPTACIÓN, 3. SUPERVISOR, 4. EN 0)
+           CONTROL DE PESTAÑAS
            ========================================================================= */
         function switchTab(tabName) {
             AppState.activeTab = tabName;
@@ -1595,7 +1586,7 @@
         }
 
         /* =========================================================================
-           LECTURA DE WORKBOOK (GOOGLE SHEETS MULTI-HOJA O EXCEL LOCAL)
+           LECTURA DE WORKBOOK SIN CACHÉ (GOOGLE SHEETS MULTI-HOJA O EXCEL LOCAL)
            ========================================================================= */
         function findSheetByCandidates(workbook, candidates) {
             if (!workbook || !workbook.SheetNames) return null;
@@ -1649,19 +1640,26 @@
                 };
 
                 const encodedSheet = encodeURIComponent(sheetName);
-                script.src = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?sheet=${encodedSheet}&headers=0&tqx=responseHandler:${callbackName}&t=${Date.now()}`;
+                const bust = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+                script.src = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?sheet=${encodedSheet}&headers=0&tqx=responseHandler:${callbackName}&nocache=${bust}`;
                 document.body.appendChild(script);
             });
         }
 
         async function downloadWorkbookFromGoogleSheet() {
             const id = GoogleSheetConfig.spreadsheetId;
-            const cacheBuster = Date.now();
+            const cacheBuster = `${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
-            // 1. Intentar descargar el XLSX completo
             try {
                 const urlXlsx = `https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx&t=${cacheBuster}`;
-                const resp = await fetch(urlXlsx, { method: 'GET', cache: 'no-store' });
+                const resp = await fetch(urlXlsx, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    headers: {
+                        'Cache-Control': 'no-cache, no-store, must-revalidate',
+                        'Pragma': 'no-cache'
+                    }
+                });
                 if (resp.ok) {
                     const ct = (resp.headers.get('content-type') || '').toLowerCase();
                     if (!ct.includes('text/html')) {
@@ -1674,7 +1672,6 @@
                 }
             } catch (_) {}
 
-            // 2. Respaldo GViz por hoja ("Gestión PFIN (Salón)", "Gestión Tarjetas (Salón)", "Vendedores Salón")
             const wb = XLSX.utils.book_new();
             const sheetSpecs = [
                 { key: 'avSav', name: GoogleSheetConfig.sheetNames.avSav },
@@ -1852,6 +1849,23 @@
         }
 
         /* =========================================================================
+           HELPER DE COLUMNAS CON COINCIDENCIA EXACTA PRIORITARIA
+           ========================================================================= */
+        function resolveColumnIndex(headerRow, exactTokens, partialTokens, fallbackIdx) {
+            if (Array.isArray(headerRow)) {
+                for (const t of exactTokens) {
+                    const idx = headerRow.findIndex(h => h === t);
+                    if (idx !== -1) return idx;
+                }
+                for (const t of partialTokens) {
+                    const idx = headerRow.findIndex(h => h.includes(t));
+                    if (idx !== -1) return idx;
+                }
+            }
+            return fallbackIdx;
+        }
+
+        /* =========================================================================
            PARSER 1: HOJA "Gestión PFIN (Salón)" DESDE FILA 15
            ========================================================================= */
         function parseAvSavSheet(worksheet) {
@@ -1862,32 +1876,52 @@
             let headerRow = null;
             for (let r = Math.max(0, GoogleSheetConfig.startRowAvSav - 5); r <= Math.min(matrix.length - 1, GoogleSheetConfig.startRowAvSav); r++) {
                 const rowNorm = (matrix[r] || []).map(c => normalizeText(c));
-                if (rowNorm.some(c => c.includes('sucursal') || c.includes('venta total') || c.includes('meta acum') || c.includes('derivados'))) {
+                if (rowNorm.some(c => c === 'sucursal' || c.includes('venta total') || c.includes('meta acum') || c === 'derivados')) {
                     headerRow = rowNorm;
                     break;
                 }
             }
 
-            const findByHeader = (tokens, fallbackIdx) => {
-                if (headerRow) {
-                    for (const t of tokens) {
-                        const idx = headerRow.findIndex(h => h === t || h.includes(t));
-                        if (idx !== -1) return idx;
-                    }
-                }
-                return fallbackIdx;
-            };
+            const idxSucursal = resolveColumnIndex(headerRow, ['sucursal'], ['sucursal'], 4);
+            const idxVentaTotal = resolveColumnIndex(
+                headerRow,
+                ['venta total av + sav + derivados + bb', 'venta total av+sav+derivados+bb', 'venta total'],
+                ['venta total'],
+                5
+            );
+            const idxMetaAcum = resolveColumnIndex(
+                headerRow,
+                ['meta acum', 'meta acumulada'],
+                ['meta acum'],
+                7
+            );
+            const idxCumpMes = resolveColumnIndex(
+                headerRow,
+                ['cump. mes', 'cumpl. acum', 'cumpl. mes'],
+                ['cump. mes', 'cumpl. acum'],
+                10
+            );
+            const idxTrxTotales = resolveColumnIndex(
+                headerRow,
+                ['trx totales', 'trx total'],
+                ['trx totales'],
+                6
+            );
+            const idxDerivados = resolveColumnIndex(
+                headerRow,
+                ['derivados'],
+                ['derivados'],
+                27
+            );
+            const idxPctEnCero = resolveColumnIndex(
+                headerRow,
+                ['% en cero'],
+                ['% en cero', 'en cero'],
+                17
+            );
+            const idxAvSavBR = 53;
 
-            const idxSucursal = findByHeader(['sucursal'], 4);
-            const idxVentaTotal = findByHeader(['venta total av + sav + derivados + bb', 'venta total av+sav+derivados+bb', 'venta total', 'actual salon'], 5);
-            const idxMetaAcum = findByHeader(['meta acum', 'meta acumulada', 'meta salon'], 7);
-            const idxCumpMes = findByHeader(['cump. mes', 'cumpl. acum', 'cumpl. mes', 'cumplimiento'], 10);
-            const idxTrxTotales = findByHeader(['trx totales', 'trx total', 'transacciones'], 6);
-            const idxDerivados = findByHeader(['derivados'], 27);
-            const idxPctEnCero = findByHeader(['% en cero', 'en cero', '% cero'], 17);
-            const idxAvSavBR = 53; // Columna BR (0-indexed: B=1 -> 26*2+1 = 53)
-
-            const startIdx = GoogleSheetConfig.startRowAvSav - 1; // Fila 15 -> índice 14
+            const startIdx = GoogleSheetConfig.startRowAvSav - 1;
             const items = [];
 
             for (let r = startIdx; r < matrix.length; r++) {
@@ -1905,25 +1939,17 @@
                     ? (upperSuc.startsWith('TOTAL') ? 'TOTAL' : upperSuc)
                     : resolveZonaForSucursal(upperSuc, '');
 
-                const ventaTotal = parseNumberFlexible(row[idxVentaTotal]);
-                const metaAcum = parseNumberFlexible(row[idxMetaAcum]);
-                const cumpMes = parsePctCell(row[idxCumpMes]);
-                const trxTotales = parseNumberFlexible(row[idxTrxTotales]);
-                const derivados = parseNumberFlexible(row[idxDerivados]);
-                const pctEnCero = parsePctCell(row[idxPctEnCero]);
-                const avSavBR = parseNumberFlexible(row[idxAvSavBR]);
-
                 items.push({
                     sucursal: upperSuc,
                     zona,
                     isZonaOrTotal,
-                    ventaTotal,
-                    metaAcum,
-                    cumpMes,
-                    trxTotales,
-                    derivados,
-                    pctEnCero,
-                    avSavBR
+                    ventaTotal: parseNumberFlexible(row[idxVentaTotal]),
+                    metaAcum: parseNumberFlexible(row[idxMetaAcum]),
+                    cumpMes: parsePctCell(row[idxCumpMes]),
+                    trxTotales: parseNumberFlexible(row[idxTrxTotales]),
+                    derivados: parseNumberFlexible(row[idxDerivados]),
+                    pctEnCero: parsePctCell(row[idxPctEnCero]),
+                    avSavBR: parseNumberFlexible(row[idxAvSavBR])
                 });
             }
 
@@ -1941,32 +1967,22 @@
             let headerRow = null;
             for (let r = Math.max(0, GoogleSheetConfig.startRowTarjetas - 5); r <= Math.min(matrix.length - 1, GoogleSheetConfig.startRowTarjetas); r++) {
                 const rowNorm = (matrix[r] || []).map(c => normalizeText(c));
-                if (rowNorm.some(c => c.includes('sucursal') || c.includes('meta acumulada') || c.includes('ofertas') || c.includes('acep'))) {
+                if (rowNorm.some(c => c === 'sucursal' || c.includes('meta acumulada') || c.includes('of totales') || c.includes('of acep'))) {
                     headerRow = rowNorm;
                     break;
                 }
             }
 
-            const findByHeader = (tokens, fallbackIdx) => {
-                if (headerRow) {
-                    for (const t of tokens) {
-                        const idx = headerRow.findIndex(h => h === t || h.includes(t));
-                        if (idx !== -1) return idx;
-                    }
-                }
-                return fallbackIdx;
-            };
+            const idxSucursal = resolveColumnIndex(headerRow, ['sucursal'], ['sucursal'], 4);
+            const idxNum = resolveColumnIndex(headerRow, ['n°', 'nº', 'no'], ['n°', 'nº'], 5);
+            const idxMetaAcum = resolveColumnIndex(headerRow, ['meta acumulada'], ['meta acumulada'], 9);
+            const idxCumpAcum = resolveColumnIndex(headerRow, ['%cump acumulado', 'cump acumulado'], ['cump acumulado'], 10);
+            const idxOfTotales = resolveColumnIndex(headerRow, ['n° of totales', 'nº of totales', 'of totales'], ['of totales'], 13);
+            const idxOfAcep = resolveColumnIndex(headerRow, ['of acep', 'of. aceptadas'], ['of acep'], 14);
+            const idxPctAcep = resolveColumnIndex(headerRow, ['% acep'], ['% acep'], 16);
+            const idxPctEfect = resolveColumnIndex(headerRow, ['% efect'], ['% efect'], 17);
 
-            const idxSucursal = findByHeader(['sucursal'], 4);
-            const idxNum = findByHeader(['n°', 'nº', 'no', 'tr salon', 'tarjetas salon'], 5);
-            const idxMetaAcum = findByHeader(['meta acumulada', 'meta acum'], 9);
-            const idxCumpAcum = findByHeader(['%cump acumulado', 'cump acumulado', 'cumpl.'], 10);
-            const idxOfTotales = findByHeader(['n° of totales', 'nº of totales', 'ofertas tr', 'of totales'], 13);
-            const idxOfAcep = findByHeader(['of acep', 'of. aceptadas', 'aceptadas'], 14);
-            const idxPctAcep = findByHeader(['% acep', '% aceptacion', 'aceptacion'], 16);
-            const idxPctEfect = findByHeader(['% efect', '% efectividad', 'efectividad'], 17);
-
-            const startIdx = GoogleSheetConfig.startRowTarjetas - 1; // Fila 14 -> índice 13
+            const startIdx = GoogleSheetConfig.startRowTarjetas - 1;
             const items = [];
 
             for (let r = startIdx; r < matrix.length; r++) {
@@ -2002,7 +2018,7 @@
         }
 
         /* =========================================================================
-           PARSER 3: HOJA "Vendedores Salón" (PESTAÑA SUPERVISOR/VENDEDOR Y EN 0)
+           PARSER 3: HOJA "Vendedores Salón"
            ========================================================================= */
         function rowMatchesHeaders(rowCells) {
             const tokens = ['nombre', 'zona', 'sucursal', 'supervisor', 'total ofertas tr', 'ofertas tr', 'activadas tr', '# avances', '$ avances'];
@@ -2028,11 +2044,6 @@
                 return fallbackIdx;
             };
 
-            // En AVI-VI-Cajero (fila 4 = encabezados, datos desde fila 5):
-            // D (idx 3) = Zona, E (idx 4) = Sucursal, F (idx 5) = Supervisor, G (idx 6) = Nombre
-            // T (idx 19) = Av + Sav, X (idx 23) = TRX Av, Y (idx 24) = Av, Z (idx 25) = Of. Disponible Av
-            // AC (idx 28) = TRX Sav, AD (idx 29) = Sav, AE (idx 30) = Of. Disponible Sav
-            // AO (idx 40) = TAM/TR Activadas, AQ (idx 42) = Visitas con Oferta, AS (idx 44) = Ofertas Aceptadas, AU (idx 46) = % Acep
             const hasAviLayout = headers[3] === 'zona' && headers[4] === 'sucursal' && headers[5] === 'supervisor' && headers[6] === 'nombre';
             const hasLeadingBlankCol = !hasAviLayout && headers[0] === '' && (headers[4] === 'sucursal' || headers[6] === 'supervisor' || headers[7] === 'nombre');
             const offset = hasLeadingBlankCol ? 1 : 0;
@@ -2358,14 +2369,12 @@
             });
         }
 
-        // #5. TABLA POR ZONA: Depende exclusivamente de las filas 5 a 10 de "Gestión PFIN (Salón)"
         function buildAvSavZonasTableData(worksheet, allRows, branchAggAll) {
             const orderedZones = ['SANTIAGO', 'CENTRO', 'NORTE', 'SUR'];
             const zoneRows = [];
 
             if (worksheet) {
                 const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: true, defval: '', blankrows: true });
-                // Fila 5 a Fila 10 -> índices 4 a 9 (inclusive)
                 for (let r = 4; r <= 9 && r < matrix.length; r++) {
                     const row = matrix[r];
                     if (!Array.isArray(row) || row.every(c => String(c ?? '').trim() === '')) continue;
@@ -2413,7 +2422,6 @@
                 }
             }
 
-            // Ordenar de mayor a menor según Cumpl. Acum
             zoneRows.sort((a, b) => b.cumpl - a.cumpl);
 
             const sumVenta = zoneRows.reduce((s, z) => s + z.ventaTotal, 0);
@@ -2435,7 +2443,6 @@
             const allBranches = aggregateAvSavByBranch(AppState.avSavRows);
             const filteredBranches = allBranches.filter(b => zonaSel === 'ALL' || b.zona === zonaSel);
 
-            // 1. Encabezado afectado solo por Zona
             document.getElementById('av-header-zona-info').textContent = `Zona: ${zonaSel === 'ALL' ? 'TODAS' : zonaSel}`;
             document.getElementById('av-header-rows-count').textContent = `${formatInt(filteredBranches.length)} sucursales`;
 
@@ -2458,7 +2465,6 @@
             document.getElementById('av-hdr-derivados').textContent = formatInt(sumDerivados);
             document.getElementById('av-hdr-tasa').textContent = formatPct(hdrTasa);
 
-            // 2. 4 KPIs afectados solo por Zona (nombre, zona, cantidad y porcentaje)
             if (filteredBranches.length === 0) {
                 ['av-kpi1', 'av-kpi2', 'av-kpi3', 'av-kpi4'].forEach(p => {
                     document.getElementById(`${p}-nombre`).textContent = 'Sin datos';
@@ -2487,7 +2493,6 @@
                 document.getElementById('av-kpi4-detail').textContent = `% Tasa: ${formatPct(k4.tasa)} | Derivados: ${formatInt(k4.derivados)}`;
             }
 
-            // 3. Tabla por Zona: Detalle AV/SAV Zonas (filas 5 a 10, no afectada por ningún filtro, ordenada por Cumpl. Acum)
             const zoneData = buildAvSavZonasTableData(AppState.avSavWorksheet, AppState.avSavRows, allBranches);
             document.getElementById('av-zonas-tbody').innerHTML = zoneData.rows.map(z => `
                 <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
@@ -2515,7 +2520,6 @@
                 </tr>
             `;
 
-            // 4. Tabla por Sucursal: Detalle AV/SAV Sucursal (afectada solo por filtro de Zona; ordenada por Cumpl. Acum desc)
             const sucList = filteredBranches
                 .filter(b => !ZONA_AND_TOTAL_SET.has(b.sucursal) && !b.sucursal.startsWith('TOTAL'))
                 .sort((a, b) => b.cumpl - a.cumpl);
@@ -2559,7 +2563,6 @@
                 `;
             }
 
-            // 5. Top 5 Mayor Venta y Top 5 Mayor Derivados / % Tasa
             const top5Venta = [...sucList].sort((a, b) => b.ventaTotal - a.ventaTotal).slice(0, 5);
             const top5DerivadosTasa = [...sucList].sort((a, b) => b.derivados !== a.derivados ? b.derivados - a.derivados : b.tasa - a.tasa).slice(0, 5);
 
@@ -2651,7 +2654,6 @@
                 return { label: z, num, metaAcumulada, cumpl, ofTotales, ofAcep, aceptacionPct, efectividadPct };
             });
 
-            // Ordenar de mayor a menor según %Cump acumulado
             zoneRows.sort((a, b) => b.cumpl - a.cumpl);
 
             const explicitTotal = allRows.find(r => r.isZonaOrTotal && r.sucursal === 'TOTAL');
@@ -2674,7 +2676,6 @@
             const allBranches = aggregateCaptacionByBranch(AppState.captacionRows);
             const filteredBranches = allBranches.filter(b => zonaSel === 'ALL' || b.zona === zonaSel);
 
-            // 1. Encabezado afectado solo por Zona
             document.getElementById('cap-header-zona-info').textContent = `Zona: ${zonaSel === 'ALL' ? 'TODAS' : zonaSel}`;
             document.getElementById('cap-header-rows-count').textContent = `${formatInt(filteredBranches.length)} sucursales`;
 
@@ -2693,7 +2694,6 @@
             document.getElementById('cap-hdr-aceptacion').textContent = formatPct(hdrAcept);
             document.getElementById('cap-hdr-efectividad').textContent = formatPct(hdrEfect);
 
-            // 2. 4 KPIs afectados solo por Zona (nombre, zona, cantidad y porcentaje)
             if (filteredBranches.length === 0) {
                 ['cap-kpi1', 'cap-kpi2', 'cap-kpi3', 'cap-kpi4'].forEach(p => {
                     document.getElementById(`${p}-nombre`).textContent = 'Sin datos';
@@ -2722,7 +2722,6 @@
                 document.getElementById('cap-kpi4-detail').textContent = `% Acept: ${formatPct(k4.aceptacionPct)} | Ofertas TR: ${formatInt(k4.ofTotales)}`;
             }
 
-            // 3. Tabla por Zona: Detalle CAPTAS Zonas (no afectada por ningún filtro, ordenada por %Cump acumulado desc)
             const zoneData = buildCaptacionZonasTableData(AppState.captacionRows, allBranches);
             document.getElementById('cap-zonas-tbody').innerHTML = zoneData.rows.map(z => `
                 <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
@@ -2750,7 +2749,6 @@
                 </tr>
             `;
 
-            // 4. Tabla por Sucursal: Detalle CAPTAS Sucursal (afectada solo por filtro de Zona; ordenada por %Cump acumulado desc)
             const sucList = filteredBranches
                 .filter(b => !ZONA_AND_TOTAL_SET.has(b.sucursal) && !b.sucursal.startsWith('TOTAL'))
                 .sort((a, b) => b.cumpl - a.cumpl);
@@ -2794,7 +2792,6 @@
                 `;
             }
 
-            // 5. Top 5 Mayor Capta y Top 5 Mayor % Aceptación
             const top5Capta = [...sucList].sort((a, b) => b.num - a.num).slice(0, 5);
             const top5Acept = [...sucList].sort((a, b) => b.aceptacionPct - a.aceptacionPct).slice(0, 5);
 
@@ -3481,50 +3478,55 @@
 
             document.getElementById('btn-theme-toggle').addEventListener('click', () => {
                 document.documentElement.classList.toggle('dark');
+                if (AppState.hasAnyData) {
+                    renderAvSavTab();
+                    renderCaptacionTab();
+                    renderSupervisorTable();
+                    renderDetalleAVITable();
+                    renderVendedoresCeroTab();
+                }
             });
 
             document.querySelectorAll('.tab-switch-btn').forEach(btn => {
-                btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
             });
 
             document.getElementById('btn-sync-gsheet').addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
             document.getElementById('btn-hero-connect-gs').addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
             document.getElementById('btn-refresh-report').addEventListener('click', handleRefreshReportClick);
 
-            document.getElementById('auto-refresh-select').addEventListener('change', (e) => {
+            const autoSelect = document.getElementById('auto-refresh-select');
+            autoSelect.value = String(GoogleSheetConfig.autoRefreshMinutes);
+            autoSelect.addEventListener('change', (e) => {
                 GoogleSheetConfig.autoRefreshMinutes = Number(e.target.value);
                 startAutoRefreshTimer();
-                notifyUser(GoogleSheetConfig.autoRefreshMinutes > 0 ? `Actualización automática cada ${GoogleSheetConfig.autoRefreshMinutes} min.` : 'Actualización automática pausada.', 'info');
+                if (AppState.hasAnyData && GoogleSheetConfig.lastSourceMode === 'gsheet') {
+                    syncFromGoogleSheet({ silentToast: true });
+                }
             });
 
             fileInput.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    processExcelFile(e.target.files[0]);
-                    e.target.value = '';
-                }
+                if (e.target.files && e.target.files[0]) processExcelFile(e.target.files[0]);
+                e.target.value = '';
             });
 
             ['dragenter', 'dragover'].forEach(evtName => {
-                document.body.addEventListener(evtName, (e) => {
+                dropzoneCard.addEventListener(evtName, (e) => {
                     e.preventDefault();
-                    dropzoneCard.classList.add('border-blue-600', 'bg-blue-50/40');
+                    dropzoneCard.classList.add('border-blue-600', 'bg-blue-50/40', 'dark:bg-blue-950/20');
                 });
             });
             ['dragleave', 'drop'].forEach(evtName => {
-                document.body.addEventListener(evtName, (e) => {
+                dropzoneCard.addEventListener(evtName, (e) => {
                     e.preventDefault();
-                    dropzoneCard.classList.remove('border-blue-600', 'bg-blue-50/40');
+                    dropzoneCard.classList.remove('border-blue-600', 'bg-blue-50/40', 'dark:bg-blue-950/20');
                 });
             });
-            document.body.addEventListener('drop', (e) => {
-                if (e.dataTransfer?.files?.[0]) {
-                    GoogleSheetConfig.lastSourceMode = 'local';
-                    AppState.lastLocalBuffer = null;
-                    processExcelFile(e.dataTransfer.files[0]);
-                }
+            dropzoneCard.addEventListener('drop', (e) => {
+                const files = e.dataTransfer?.files;
+                if (files && files.length > 0) processExcelFile(files[0]);
             });
 
-            // Eventos Pestaña 1: AV/SAV
             document.getElementById('av-filter-zona').addEventListener('change', (e) => {
                 AppState.avZonaFilter = e.target.value;
                 renderAvSavTab();
@@ -3535,7 +3537,6 @@
                 renderAvSavTab();
             });
 
-            // Eventos Pestaña 2: Captación
             document.getElementById('cap-filter-zona').addEventListener('change', (e) => {
                 AppState.capZonaFilter = e.target.value;
                 renderCaptacionTab();
@@ -3546,7 +3547,6 @@
                 renderCaptacionTab();
             });
 
-            // Eventos Pestaña 3: Supervisor / Vendedor
             document.getElementById('filter-zona').addEventListener('change', (e) => {
                 AppState.filters.zona = e.target.value;
                 AppState.filters.sucursal = 'ALL';
@@ -3566,52 +3566,54 @@
             });
             document.getElementById('btn-clear-filters').addEventListener('click', resetAllFilters);
 
-            const supBtn = document.getElementById('btn-supervisor-dropdown');
-            const supMenu = document.getElementById('supervisor-dropdown-menu');
-            const supSearch = document.getElementById('supervisor-dropdown-search');
+            const supDropdownBtn = document.getElementById('btn-supervisor-dropdown');
+            const supDropdownMenu = document.getElementById('supervisor-dropdown-menu');
+            const supDropdownSearch = document.getElementById('supervisor-dropdown-search');
             const supOptionsList = document.getElementById('supervisor-options-list');
 
-            supBtn.addEventListener('click', (e) => {
+            supDropdownBtn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const isOpen = !supMenu.classList.contains('hidden');
-                supMenu.classList.toggle('hidden', isOpen);
-                supBtn.setAttribute('aria-expanded', String(!isOpen));
-                if (!isOpen && supSearch) supSearch.focus();
+                const isHidden = supDropdownMenu.classList.contains('hidden');
+                supDropdownMenu.classList.toggle('hidden', !isHidden);
+                supDropdownBtn.setAttribute('aria-expanded', String(isHidden));
+                if (isHidden && supDropdownSearch) supDropdownSearch.focus();
             });
             document.addEventListener('click', (e) => {
-                if (!document.getElementById('supervisor-multiselect-wrapper')?.contains(e.target)) {
-                    supMenu.classList.add('hidden');
-                    supBtn.setAttribute('aria-expanded', 'false');
+                const wrapper = document.getElementById('supervisor-multiselect-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    supDropdownMenu.classList.add('hidden');
+                    supDropdownBtn.setAttribute('aria-expanded', 'false');
                 }
             });
-            supSearch.addEventListener('input', () => {
-                const { zona, sucursal } = AppState.filters;
-                const sups = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor))]);
-                renderSupervisorOptions(sups);
+            supDropdownSearch.addEventListener('input', () => {
+                const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
+                const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
+                renderSupervisorOptions(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]));
             });
             supOptionsList.addEventListener('change', (e) => {
-                if (!e.target.classList.contains('sup-option-checkbox')) return;
-                const { zona, sucursal } = AppState.filters;
-                const sups = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor))]);
-                const checked = Array.from(supOptionsList.querySelectorAll('.sup-option-checkbox:checked')).map(cb => cb.value);
-                AppState.filters.supervisores = checked.length === sups.length ? [] : checked;
-                updateSupervisorDropdownLabel(sups);
-                refreshDashboard();
+                if (e.target.classList.contains('sup-option-checkbox')) {
+                    const checkedVals = Array.from(supOptionsList.querySelectorAll('.sup-option-checkbox:checked')).map(cb => cb.value);
+                    const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
+                    const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
+                    const availableSups = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
+                    AppState.filters.supervisores = checkedVals.length === availableSups.length ? [] : checkedVals;
+                    updateSupervisorDropdownLabel(availableSups);
+                    refreshDashboard();
+                }
             });
             document.getElementById('btn-sup-select-all').addEventListener('click', () => {
                 AppState.filters.supervisores = [];
-                const { zona, sucursal } = AppState.filters;
-                const sups = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor))]);
-                renderSupervisorOptions(sups);
-                updateSupervisorDropdownLabel(sups);
+                const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
+                const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
+                const availableSups = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
+                renderSupervisorOptions(availableSups);
+                updateSupervisorDropdownLabel(availableSups);
                 refreshDashboard();
             });
             document.getElementById('btn-sup-clear-all').addEventListener('click', () => {
+                supOptionsList.querySelectorAll('.sup-option-checkbox').forEach(cb => cb.checked = false);
                 AppState.filters.supervisores = ['__NONE__'];
-                const { zona, sucursal } = AppState.filters;
-                const sups = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor))]);
-                renderSupervisorOptions(sups);
-                updateSupervisorDropdownLabel(sups);
+                updateSupervisorDropdownLabel([]);
                 refreshDashboard();
             });
 
@@ -3621,7 +3623,7 @@
             });
             document.querySelectorAll('.sup-sortable').forEach(th => {
                 th.addEventListener('click', () => {
-                    const key = th.getAttribute('data-sup-sort');
+                    const key = th.dataset.supSort;
                     AppState.supSort.dir = (AppState.supSort.key === key && AppState.supSort.dir === 'desc') ? 'asc' : 'desc';
                     AppState.supSort.key = key;
                     renderSupervisorTable();
@@ -3640,7 +3642,7 @@
             });
             document.querySelectorAll('.avi-sortable').forEach(th => {
                 th.addEventListener('click', () => {
-                    const key = th.getAttribute('data-avi-sort');
+                    const key = th.dataset.aviSort;
                     AppState.aviSort.dir = (AppState.aviSort.key === key && AppState.aviSort.dir === 'desc') ? 'asc' : 'desc';
                     AppState.aviSort.key = key;
                     renderDetalleAVITable();
@@ -3649,12 +3651,11 @@
             document.getElementById('avi-pagination-controls').addEventListener('click', (e) => {
                 const btn = e.target.closest('.pg-btn');
                 if (btn && !btn.disabled) {
-                    AppState.aviPagination.currentPage = Number(btn.getAttribute('data-page'));
+                    AppState.aviPagination.currentPage = Number(btn.dataset.page);
                     renderDetalleAVITable();
                 }
             });
 
-            // Eventos Pestaña 4: Vendedores en 0
             document.getElementById('cero-filter-zona').addEventListener('change', (e) => {
                 AppState.ceroFilters.zona = e.target.value;
                 AppState.ceroFilters.sucursal = 'ALL';
@@ -3681,24 +3682,23 @@
                 renderVendedoresCeroTab();
             });
 
-            // Exportación PNG
             document.getElementById('btn-export-full-png').addEventListener('click', () => {
                 const activeMap = {
-                    'av-sav': ['tab-panel-av-sav', 'Reporte_AV_SAV_Sucursal_Zona'],
-                    'captacion': ['tab-panel-captacion', 'Reporte_Captacion_Sucursal_Zona'],
-                    'supervisor': ['dashboard-main-container', 'Reporte_Supervisor_Vendedor'],
-                    'vendedores-cero': ['tab-panel-vendedores-cero', 'Reporte_Vendedores_en_0']
+                    'av-sav': ['tab-panel-av-sav', 'Pulso_Diario_AV_SAV'],
+                    'captacion': ['tab-panel-captacion', 'Pulso_Diario_Captacion'],
+                    'supervisor': ['dashboard-main-container', 'Pulso_Diario_Supervisor_Vendedor'],
+                    'vendedores-cero': ['tab-panel-vendedores-cero', 'Pulso_Diario_Vendedores_En_0']
                 };
-                const [elId, prefix] = activeMap[AppState.activeTab] || activeMap['av-sav'];
-                exportSectionAsPNG(elId, prefix);
+                const [id, prefix] = activeMap[AppState.activeTab] || activeMap['av-sav'];
+                exportSectionAsPNG(id, prefix);
             });
-            document.getElementById('btn-export-av-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-av-zonas', 'Detalle_AV_SAV_Zonas'));
-            document.getElementById('btn-export-av-suc-png').addEventListener('click', () => exportSectionAsPNG('section-av-sucursal', 'Detalle_AV_SAV_Sucursal'));
-            document.getElementById('btn-export-cap-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-cap-zonas', 'Detalle_CAPTAS_Zonas'));
-            document.getElementById('btn-export-cap-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cap-sucursal', 'Detalle_CAPTAS_Sucursal'));
-            document.getElementById('btn-export-sup-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-supervisores', 'Resumen_Supervisores'));
-            document.getElementById('btn-export-avi-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-avi', 'Detalle_AVI_Asesores'));
-            document.getElementById('btn-export-cero-png').addEventListener('click', () => exportSectionAsPNG('section-vendedores-cero', 'Detalle_Vendedores_en_0'));
+            document.getElementById('btn-export-av-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-av-zonas', 'Pulso_Diario_AV_SAV_Zonas'));
+            document.getElementById('btn-export-av-suc-png').addEventListener('click', () => exportSectionAsPNG('section-av-sucursal', 'Pulso_Diario_AV_SAV_Sucursal'));
+            document.getElementById('btn-export-cap-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-cap-zonas', 'Pulso_Diario_Captacion_Zonas'));
+            document.getElementById('btn-export-cap-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cap-sucursal', 'Pulso_Diario_Captacion_Sucursal'));
+            document.getElementById('btn-export-sup-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-supervisores', 'Pulso_Diario_Resumen_Supervisores'));
+            document.getElementById('btn-export-avi-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-avi', 'Pulso_Diario_Detalle_AVI'));
+            document.getElementById('btn-export-cero-png').addEventListener('click', () => exportSectionAsPNG('section-vendedores-cero', 'Pulso_Diario_Vendedores_En_0'));
 
             startAutoRefreshTimer();
             await syncFromGoogleSheet({ silentToast: true });
