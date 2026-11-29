@@ -103,7 +103,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <!-- Botón Sincronizar Google Sheets -->
                 <button id="btn-sync-gsheet" type="button" title="Sincronizar ahora desde Google Sheets" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all active:scale-95">
                     <svg id="icon-sync-gs" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
@@ -111,7 +110,6 @@
                     <span id="sync-gs-text">Sincronizar Google Sheet</span>
                 </button>
 
-                <!-- Selector de intervalo automático -->
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs">
                     <span class="font-semibold text-slate-600 dark:text-slate-300 hidden sm:inline">Auto:</span>
                     <select id="auto-refresh-select" title="Frecuencia de actualización automática desde Google Sheets" class="bg-transparent font-bold text-[#0b2545] dark:text-blue-400 focus:outline-none cursor-pointer">
@@ -159,7 +157,7 @@
         </div>
     </header>
 
-    <!-- ESTADO INICIAL (CARGA DESDE GOOGLE SHEETS O ARCHIVO LOCAL) -->
+    <!-- ESTADO INICIAL -->
     <section id="empty-state-panel" class="flex-1 flex items-center justify-center px-4 py-10">
         <div id="dropzone-card" class="max-w-2xl w-full bg-white dark:bg-slate-900 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 p-8 sm:p-11 text-center shadow-sm transition-all">
             <div class="mx-auto w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
@@ -270,35 +268,35 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">AV/SAV Salón</span>
-                            <span id="av-hdr-actual-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$ 0</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">AV/SAV Salón</span>
+                            <span id="av-hdr-actual-salon" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">$ 0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Meta Salón Acum</span>
-                            <span id="av-hdr-meta-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$ 0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Meta Salón Acum</span>
+                            <span id="av-hdr-meta-salon" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">$ 0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Cumplimiento Acum</span>
-                            <span id="av-hdr-cumpl" class="text-base sm:text-lg xl:text-xl font-extrabold text-emerald-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Cumplimiento Acum</span>
+                            <span id="av-hdr-cumpl" class="text-sm sm:text-base xl:text-lg font-extrabold text-emerald-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Transacciones</span>
-                            <span id="av-hdr-trx" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Transacciones</span>
+                            <span id="av-hdr-trx" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Derivados</span>
-                            <span id="av-hdr-derivados" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Derivados</span>
+                            <span id="av-hdr-derivados" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">$ 0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">% Tasa</span>
-                            <span id="av-hdr-tasa" class="text-base sm:text-lg xl:text-xl font-extrabold text-sky-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">% Tasa</span>
+                            <span id="av-hdr-tasa" class="text-sm sm:text-base xl:text-lg font-extrabold text-sky-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                         </div>
                     </div>
                 </div>
@@ -356,7 +354,7 @@
                         <h2 id="av-kpi3-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
                         <p id="av-kpi3-zona" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Zona: -</p>
                     </div>
-                    <p id="av-kpi3-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Derivados: 0 | % Tasa: 0.0%</p>
+                    <p id="av-kpi3-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Derivados: $ 0 | % Tasa: 0.0%</p>
                 </article>
 
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-indigo-600 shadow-sm flex flex-col justify-between min-w-0">
@@ -367,7 +365,7 @@
                         <h2 id="av-kpi4-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
                         <p id="av-kpi4-zona" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Zona: -</p>
                     </div>
-                    <p id="av-kpi4-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">% Tasa: 0.0% | Derivados: 0</p>
+                    <p id="av-kpi4-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">% Tasa: 0.0% | Derivados: $ 0</p>
                 </article>
             </section>
 
@@ -397,7 +395,6 @@
                                     <th class="py-2.5 px-3 text-center">Cumpl. Acum</th>
                                     <th class="py-2.5 px-3 text-center">TRX Totales</th>
                                     <th class="py-2.5 px-3 text-center">Derivados</th>
-                                    <th class="py-2.5 px-3 text-center">Av + Sav (BR)</th>
                                     <th class="py-2.5 px-3 text-center">% en Cero</th>
                                 </tr>
                             </thead>
@@ -430,7 +427,6 @@
                                     <th class="py-2.5 px-3 text-center">Cumpl. Acum</th>
                                     <th class="py-2.5 px-3 text-center">TRX Totales</th>
                                     <th class="py-2.5 px-3 text-center">Derivados</th>
-                                    <th class="py-2.5 px-3 text-center">Av + Sav (BR)</th>
                                     <th class="py-2.5 px-3 text-center">% en Cero</th>
                                 </tr>
                             </thead>
@@ -489,35 +485,35 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Tarjetas Salón</span>
-                            <span id="cap-hdr-tr-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Tarjetas Salón</span>
+                            <span id="cap-hdr-tr-salon" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Meta Acum Salón</span>
-                            <span id="cap-hdr-meta" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Meta Acum Salón</span>
+                            <span id="cap-hdr-meta" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Cumplimiento Acum</span>
-                            <span id="cap-hdr-cumpl" class="text-base sm:text-lg xl:text-xl font-extrabold text-emerald-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Cumplimiento Acum</span>
+                            <span id="cap-hdr-cumpl" class="text-sm sm:text-base xl:text-lg font-extrabold text-emerald-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Ofertas TR</span>
-                            <span id="cap-hdr-ofertas-tr" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Ofertas TR</span>
+                            <span id="cap-hdr-ofertas-tr" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">% Aceptación</span>
-                            <span id="cap-hdr-aceptacion" class="text-base sm:text-lg xl:text-xl font-extrabold text-sky-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">% Aceptación</span>
+                            <span id="cap-hdr-aceptacion" class="text-sm sm:text-base xl:text-lg font-extrabold text-sky-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">% Efectividad</span>
-                            <span id="cap-hdr-efectividad" class="text-base sm:text-lg xl:text-xl font-extrabold text-amber-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">% Efectividad</span>
+                            <span id="cap-hdr-efectividad" class="text-sm sm:text-base xl:text-lg font-extrabold text-amber-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                         </div>
                     </div>
                 </div>
@@ -711,36 +707,36 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Total TR Activadas</span>
-                            <span id="header-activadas-tr" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Total TR Activadas</span>
+                            <span id="header-activadas-tr" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Ofertas TR</span>
-                            <span id="header-ofertas-tr" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Ofertas TR</span>
+                            <span id="header-ofertas-tr" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">% Aceptacion</span>
-                            <span id="header-aceptacion-pct" class="text-base sm:text-lg xl:text-xl font-extrabold text-emerald-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">% Aceptacion</span>
+                            <span id="header-aceptacion-pct" class="text-sm sm:text-base xl:text-lg font-extrabold text-emerald-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                             <span id="header-aceptacion-detail" class="hidden">Aceptadas / Ofertas TR</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Ofertas AV/SAV</span>
-                            <span id="header-ofertas-avsav" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Ofertas AV/SAV</span>
+                            <span id="header-ofertas-avsav" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">$ 0</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">% Efectividad</span>
-                            <span id="header-efectividad-pct" class="text-base sm:text-lg xl:text-xl font-extrabold text-sky-300 mt-0.5 tabular-nums">0.0%</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">% Efectividad</span>
+                            <span id="header-efectividad-pct" class="text-sm sm:text-base xl:text-lg font-extrabold text-sky-300 mt-0.5 tabular-nums whitespace-nowrap">0.0%</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Venta Total AV+SAV</span>
-                            <span id="header-venta-total" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$ 0</span>
+                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-2.5 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-[11px] font-medium text-blue-100 whitespace-nowrap">Venta Total AV+SAV</span>
+                            <span id="header-venta-total" class="text-sm sm:text-base xl:text-lg font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">$ 0</span>
                             <span id="header-venta-sub" class="hidden">$ Avances + $ SAV</span>
                         </div>
                     </div>
@@ -1049,22 +1045,22 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-3.5">
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Asesores en 0</span>
-                            <span id="cero-hdr-total-vendors" class="text-base sm:text-lg xl:text-xl font-extrabold text-rose-300 mt-0.5 tabular-nums">0</span>
+                            <span class="text-xs font-medium text-blue-100 whitespace-nowrap">Asesores en 0</span>
+                            <span id="cero-hdr-total-vendors" class="text-base sm:text-lg xl:text-xl font-extrabold text-rose-300 mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Ofertas TR (En 0)</span>
-                            <span id="cero-hdr-ofertas-tr" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                            <span class="text-xs font-medium text-blue-100 whitespace-nowrap">Ofertas TR (En 0)</span>
+                            <span id="cero-hdr-ofertas-tr" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Visitas of Total (En 0)</span>
-                            <span id="cero-hdr-visitas-of" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+                            <span class="text-xs font-medium text-blue-100 whitespace-nowrap">Visitas of Total (En 0)</span>
+                            <span id="cero-hdr-visitas-of" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums whitespace-nowrap">0</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Supervisor con Más en 0</span>
+                            <span class="text-xs font-medium text-blue-100 whitespace-nowrap">Supervisor con Más en 0</span>
                             <span id="cero-hdr-top-sup" class="text-sm sm:text-base xl:text-lg font-extrabold text-amber-300 mt-0.5 truncate max-w-full">-</span>
                         </div>
                     </div>
@@ -1100,7 +1096,8 @@
                             <option value="BOTH">Sin Activadas TR y Sin Venta AV+SAV</option>
                             <option value="ACTIVADAS_ZERO">Activadas TR = 0</option>
                             <option value="VENTA_ZERO">Venta AV+SAV = $ 0</option>
-                            <option value="VISITAS_OFERTAS_ZERO">En 0 en Visitas of Total y Ofertas TR</option>
+                            <option value="VISITAS_OF_ZERO">Visitas of Total en 0</option>
+                            <option value="OFERTAS_TR_ZERO">Ofertas TR en 0</option>
                         </select>
                     </div>
 
@@ -1227,9 +1224,9 @@
                 tarjetas: 'Gestión Tarjetas (Salón)',
                 vendedores: 'AVI-VI-Cajero'
             },
-            startRowAvSav: 15,      // Fila 15 en hoja "Gestión PFIN (Salón)"
-            startRowTarjetas: 14,   // Fila 14 en hoja "Gestión Tarjetas (Salón)"
-            startRowVendedores: 4,  // Fila 4 en hoja "AVI-VI-Cajero" / "Vendedores Salón"
+            startRowAvSav: 15,
+            startRowTarjetas: 14,
+            startRowVendedores: 4,
             autoRefreshMinutes: 5,
             timerId: null,
             isSyncing: false,
@@ -1348,17 +1345,14 @@
         })();
 
         function resolveZonaForSucursal(sucursalName, fallbackZona = '') {
-            // 1. Priorizar la zona explícita de la fila si es válida
             const explicitZona = canonicalZonaName(fallbackZona);
             if (explicitZona) return explicitZona;
 
-            // 2. Buscar por nombre normalizado de sucursal
             const normSuc = normalizeText(sucursalName);
             if (NORMALIZED_SUCURSAL_TO_ZONA.has(normSuc)) {
                 return NORMALIZED_SUCURSAL_TO_ZONA.get(normSuc);
             }
 
-            // 3. Coincidencia parcial segura para nombres truncados (ej. "costanera pto. m", "concepcion - ca")
             for (const [keySuc, zona] of NORMALIZED_SUCURSAL_TO_ZONA.entries()) {
                 if (normSuc.length >= 6 && (keySuc.startsWith(normSuc) || normSuc.startsWith(keySuc))) {
                     return zona;
@@ -1955,7 +1949,7 @@
                 ['% en cero', 'en cero'],
                 17
             );
-            const idxAvSavBR = 53; // Columna BR (índice 53 base 0 -> Columna 54 en Excel)
+            const idxAvSavBR = 53;
 
             const startIdx = GoogleSheetConfig.startRowAvSav - 1;
             const items = [];
@@ -2426,7 +2420,6 @@
                 const metaAcum = fromBranches.reduce((s, b) => s + b.metaAcum, 0);
                 const trxTotales = fromBranches.reduce((s, b) => s + b.trxTotales, 0);
                 const derivados = fromBranches.reduce((s, b) => s + b.derivados, 0);
-                const avSavBR = fromBranches.reduce((s, b) => s + b.avSavBR, 0);
                 const pctEnCero = fromBranches.length
                     ? fromBranches.reduce((s, b) => s + b.pctEnCero, 0) / fromBranches.length
                     : 0;
@@ -2434,7 +2427,7 @@
                     ? (ventaTotal / metaAcum) * 100
                     : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.cumpl, 0) / fromBranches.length : 0);
 
-                return { label: z, ventaTotal, metaAcum, cumpl, trxTotales, derivados, avSavBR, pctEnCero };
+                return { label: z, ventaTotal, metaAcum, cumpl, trxTotales, derivados, pctEnCero };
             });
 
             zoneRows.sort((a, b) => b.cumpl - a.cumpl);
@@ -2443,7 +2436,6 @@
             const sumMeta = zoneRows.reduce((s, z) => s + z.metaAcum, 0);
             const sumTrx = zoneRows.reduce((s, z) => s + z.trxTotales, 0);
             const sumDerivados = zoneRows.reduce((s, z) => s + z.derivados, 0);
-            const sumBR = zoneRows.reduce((s, z) => s + z.avSavBR, 0);
             const totalCumpl = sumMeta > 0
                 ? (sumVenta / sumMeta) * 100
                 : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.cumpl, 0) / zoneRows.length : 0);
@@ -2453,7 +2445,7 @@
 
             return {
                 rows: zoneRows,
-                total: { label: 'TOTAL', ventaTotal: sumVenta, metaAcum: sumMeta, cumpl: totalCumpl, trxTotales: sumTrx, derivados: sumDerivados, avSavBR: sumBR, pctEnCero: totalCero }
+                total: { label: 'TOTAL', ventaTotal: sumVenta, metaAcum: sumMeta, cumpl: totalCumpl, trxTotales: sumTrx, derivados: sumDerivados, pctEnCero: totalCero }
             };
         }
 
@@ -2482,7 +2474,7 @@
             document.getElementById('av-hdr-meta-salon').textContent = formatCLP(sumMeta);
             document.getElementById('av-hdr-cumpl').textContent = formatPct(hdrCumpl);
             document.getElementById('av-hdr-trx').textContent = formatInt(sumTrx);
-            document.getElementById('av-hdr-derivados').textContent = formatInt(sumDerivados);
+            document.getElementById('av-hdr-derivados').textContent = formatCLP(sumDerivados);
             document.getElementById('av-hdr-tasa').textContent = formatPct(hdrTasa);
 
             if (filteredBranches.length === 0) {
@@ -2505,12 +2497,12 @@
                 const k3 = [...filteredBranches].sort((a, b) => b.derivados - a.derivados)[0];
                 document.getElementById('av-kpi3-nombre').textContent = k3.sucursal;
                 document.getElementById('av-kpi3-zona').textContent = `Zona: ${k3.zona}`;
-                document.getElementById('av-kpi3-detail').textContent = `Derivados: ${formatInt(k3.derivados)} | % Tasa: ${formatPct(k3.tasa)}`;
+                document.getElementById('av-kpi3-detail').textContent = `Derivados: ${formatCLP(k3.derivados)} | % Tasa: ${formatPct(k3.tasa)}`;
 
                 const k4 = [...filteredBranches].sort((a, b) => b.tasa - a.tasa)[0];
                 document.getElementById('av-kpi4-nombre').textContent = k4.sucursal;
                 document.getElementById('av-kpi4-zona').textContent = `Zona: ${k4.zona}`;
-                document.getElementById('av-kpi4-detail').textContent = `% Tasa: ${formatPct(k4.tasa)} | Derivados: ${formatInt(k4.derivados)}`;
+                document.getElementById('av-kpi4-detail').textContent = `% Tasa: ${formatPct(k4.tasa)} | Derivados: ${formatCLP(k4.derivados)}`;
             }
 
             const zoneData = buildAvSavZonasTableData(allValidBranches);
@@ -2521,8 +2513,7 @@
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLP(z.metaAcum)}</td>
                     <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(z.cumpl)}</td>
                     <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-200 tabular-nums">${formatInt(z.trxTotales)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatInt(z.derivados)}</td>
-                    <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatCLP(z.avSavBR)}</td>
+                    <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatCLP(z.derivados)}</td>
                     <td class="py-3 px-3 text-center font-semibold text-rose-700 dark:text-rose-400 tabular-nums">${formatPct(z.pctEnCero)}</td>
                 </tr>
             `).join('');
@@ -2534,8 +2525,7 @@
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(zoneData.total.metaAcum)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(zoneData.total.cumpl)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(zoneData.total.trxTotales)}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(zoneData.total.derivados)}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(zoneData.total.avSavBR)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(zoneData.total.derivados)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(zoneData.total.pctEnCero)}</td>
                 </tr>
             `;
@@ -2543,7 +2533,7 @@
             const sucList = [...filteredBranches].sort((a, b) => b.cumpl - a.cumpl);
 
             if (sucList.length === 0) {
-                document.getElementById('av-suc-tbody').innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No hay sucursales para los filtros seleccionados.</td></tr>`;
+                document.getElementById('av-suc-tbody').innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No hay sucursales para los filtros seleccionados.</td></tr>`;
                 document.getElementById('av-suc-tfoot').innerHTML = '';
             } else {
                 document.getElementById('av-suc-tbody').innerHTML = sucList.map(b => `
@@ -2554,8 +2544,7 @@
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLP(b.metaAcum)}</td>
                         <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(b.cumpl)}</td>
                         <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-200 tabular-nums">${formatInt(b.trxTotales)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatInt(b.derivados)}</td>
-                        <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatCLP(b.avSavBR)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-amber-700 dark:text-amber-400 tabular-nums">${formatCLP(b.derivados)}</td>
                         <td class="py-3 px-3 text-center font-semibold text-rose-700 dark:text-rose-400 tabular-nums">${formatPct(b.pctEnCero)}</td>
                     </tr>
                 `).join('');
@@ -2564,7 +2553,6 @@
                 const sMeta = sucList.reduce((s, b) => s + b.metaAcum, 0);
                 const sTrx = sucList.reduce((s, b) => s + b.trxTotales, 0);
                 const sDerivados = sucList.reduce((s, b) => s + b.derivados, 0);
-                const sBR = sucList.reduce((s, b) => s + b.avSavBR, 0);
                 const sCumpl = sMeta > 0 ? (sVenta / sMeta) * 100 : (sucList.reduce((s, b) => s + b.cumpl, 0) / sucList.length);
                 const sCero = sucList.reduce((s, b) => s + b.pctEnCero, 0) / sucList.length;
 
@@ -2576,8 +2564,7 @@
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(sMeta)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sCumpl)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(sTrx)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(sDerivados)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(sBR)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(sDerivados)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sCero)}</td>
                     </tr>
                 `;
@@ -2605,7 +2592,7 @@
                             <span class="font-bold text-slate-900 dark:text-white">${idx + 1}. ${b.sucursal}</span>
                             <span class="block text-[11px] text-slate-500 dark:text-slate-400">Zona: ${b.zona} • % Tasa: ${formatPct(b.tasa)}</span>
                         </div>
-                        <span class="font-extrabold text-blue-700 dark:text-blue-400 tabular-nums whitespace-nowrap">${formatInt(b.derivados)} deriv.</span>
+                        <span class="font-extrabold text-blue-700 dark:text-blue-400 tabular-nums whitespace-nowrap">${formatCLP(b.derivados)}</span>
                     </div>
                 `).join('')
                 : `<div class="py-5 text-center text-xs text-slate-400">Sin datos disponibles</div>`;
@@ -3082,7 +3069,7 @@
             document.getElementById('header-activadas-tr').textContent = formatInt(activadasTR);
             document.getElementById('header-ofertas-tr').textContent = formatInt(ofertasTR);
             document.getElementById('header-aceptacion-pct').textContent = formatPct(branchRate.aceptPct);
-            document.getElementById('header-ofertas-avsav').textContent = formatInt(ofertasAVSAV);
+            document.getElementById('header-ofertas-avsav').textContent = formatCLP(ofertasAVSAV);
             document.getElementById('header-efectividad-pct').textContent = formatPct(branchRate.efectividadTRPct);
             document.getElementById('header-venta-total').textContent = formatCLP(ventaTotal);
         }
@@ -3326,12 +3313,14 @@
             return grouped.filter(v => {
                 const isActZero = v.activadasTR === 0;
                 const isVentaZero = v.ventaTotal === 0;
-                const isVisitasOfertasZero = v.visitasOfTotal === 0 && v.ofertasTR === 0;
+                const isVisitasOfZero = v.visitasOfTotal === 0;
+                const isOfertasTrZero = v.ofertasTR === 0;
 
                 let matchesCriterio = isActZero && isVentaZero;
                 if (criterio === 'ACTIVADAS_ZERO') matchesCriterio = isActZero;
                 else if (criterio === 'VENTA_ZERO') matchesCriterio = isVentaZero;
-                else if (criterio === 'VISITAS_OFERTAS_ZERO') matchesCriterio = isVisitasOfertasZero;
+                else if (criterio === 'VISITAS_OF_ZERO') matchesCriterio = isVisitasOfZero;
+                else if (criterio === 'OFERTAS_TR_ZERO') matchesCriterio = isOfertasTrZero;
 
                 const matchesSearch = !term ||
                     normalizeText(v.nombre).includes(term) ||
@@ -3517,256 +3506,242 @@
         }
 
         /* =========================================================================
-           EVENTOS E INICIALIZACIÓN
+           INICIALIZACIÓN DE EVENTOS Y ARRANQUE AUTOMÁTICO
            ========================================================================= */
-        function initEventListeners() {
+        function initEvents() {
             document.querySelectorAll('.tab-switch-btn').forEach(btn => {
                 btn.addEventListener('click', () => switchTab(btn.dataset.tab));
             });
 
-            document.getElementById('btn-sync-gsheet')?.addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
-            document.getElementById('btn-hero-connect-gs')?.addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
-            document.getElementById('btn-refresh-report')?.addEventListener('click', handleRefreshReportClick);
+            document.getElementById('btn-sync-gsheet').addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
+            document.getElementById('btn-hero-connect-gs').addEventListener('click', () => syncFromGoogleSheet({ silentToast: false }));
+            document.getElementById('btn-refresh-report').addEventListener('click', handleRefreshReportClick);
 
-            document.getElementById('auto-refresh-select')?.addEventListener('change', (e) => {
+            const autoSelect = document.getElementById('auto-refresh-select');
+            autoSelect.addEventListener('change', (e) => {
                 GoogleSheetConfig.autoRefreshMinutes = Number(e.target.value);
                 startAutoRefreshTimer();
-                const mins = GoogleSheetConfig.autoRefreshMinutes;
-                notifyUser(mins > 0 ? `Auto-sincronización configurada cada ${mins} minuto(s).` : 'Auto-sincronización automática desactivada (modo manual).', 'info');
-            });
-
-            document.addEventListener('visibilitychange', () => {
-                if (!document.hidden && AppState.hasAnyData && GoogleSheetConfig.lastSourceMode === 'gsheet' && Number(GoogleSheetConfig.autoRefreshMinutes) > 0) {
-                    syncFromGoogleSheet({ silentToast: true });
+                if (GoogleSheetConfig.autoRefreshMinutes > 0) {
+                    notifyUser(`Actualización automática cada ${GoogleSheetConfig.autoRefreshMinutes} min activada.`, 'info');
+                } else {
+                    notifyUser('Actualización automática desactivada (modo manual).', 'info');
                 }
             });
 
-            document.getElementById('excel-file-input')?.addEventListener('change', (e) => {
-                if (e.target.files && e.target.files[0]) {
-                    processExcelFile(e.target.files[0]);
-                    e.target.value = '';
-                }
+            const fileInput = document.getElementById('excel-file-input');
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files[0]) processExcelFile(e.target.files[0]);
+                e.target.value = '';
             });
 
             const dropzone = document.getElementById('dropzone-card');
-            if (dropzone) {
-                ['dragenter', 'dragover'].forEach(evtName => {
-                    dropzone.addEventListener(evtName, (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        dropzone.classList.add('border-blue-600', 'bg-blue-50/40', 'dark:bg-blue-950/30');
-                    });
+            ['dragenter', 'dragover'].forEach(evName => {
+                dropzone.addEventListener(evName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.add('border-blue-600', 'bg-blue-50/40', 'dark:bg-blue-950/20');
                 });
-                ['dragleave', 'drop'].forEach(evtName => {
-                    dropzone.addEventListener(evtName, (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        dropzone.classList.remove('border-blue-600', 'bg-blue-50/40', 'dark:bg-blue-950/30');
-                    });
+            });
+            ['dragleave', 'drop'].forEach(evName => {
+                dropzone.addEventListener(evName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dropzone.classList.remove('border-blue-600', 'bg-blue-50/40', 'dark:bg-blue-950/20');
                 });
-                dropzone.addEventListener('drop', (e) => {
-                    const files = e.dataTransfer?.files;
-                    if (files && files[0]) processExcelFile(files[0]);
-                });
-            }
+            });
+            dropzone.addEventListener('drop', (e) => {
+                const files = e.dataTransfer?.files;
+                if (files && files[0]) processExcelFile(files[0]);
+            });
 
-            document.getElementById('av-filter-zona')?.addEventListener('change', (e) => {
+            document.getElementById('av-filter-zona').addEventListener('change', (e) => {
                 AppState.avZonaFilter = e.target.value;
                 renderAvSavTab();
             });
-            document.getElementById('av-btn-clear-filter')?.addEventListener('click', () => {
+            document.getElementById('av-btn-clear-filter').addEventListener('click', () => {
                 AppState.avZonaFilter = 'ALL';
-                const sel = document.getElementById('av-filter-zona');
-                if (sel) sel.value = 'ALL';
+                document.getElementById('av-filter-zona').value = 'ALL';
                 renderAvSavTab();
             });
 
-            document.getElementById('cap-filter-zona')?.addEventListener('change', (e) => {
+            document.getElementById('cap-filter-zona').addEventListener('change', (e) => {
                 AppState.capZonaFilter = e.target.value;
                 renderCaptacionTab();
             });
-            document.getElementById('cap-btn-clear-filter')?.addEventListener('click', () => {
+            document.getElementById('cap-btn-clear-filter').addEventListener('click', () => {
                 AppState.capZonaFilter = 'ALL';
-                const sel = document.getElementById('cap-filter-zona');
-                if (sel) sel.value = 'ALL';
+                document.getElementById('cap-filter-zona').value = 'ALL';
                 renderCaptacionTab();
             });
 
-            document.getElementById('filter-zona')?.addEventListener('change', (e) => {
+            document.getElementById('filter-zona').addEventListener('change', (e) => {
                 AppState.filters.zona = e.target.value;
                 AppState.filters.sucursal = 'ALL';
                 AppState.filters.supervisores = [];
                 populateFilters();
                 refreshDashboard();
             });
-            document.getElementById('filter-sucursal')?.addEventListener('change', (e) => {
+            document.getElementById('filter-sucursal').addEventListener('change', (e) => {
                 AppState.filters.sucursal = e.target.value;
                 AppState.filters.supervisores = [];
                 populateFilters();
-                refreshDashboard();
-            });
-            document.getElementById('filter-fecha')?.addEventListener('change', (e) => {
-                AppState.filters.fecha = e.target.value;
                 refreshDashboard();
             });
 
             const supBtn = document.getElementById('btn-supervisor-dropdown');
             const supMenu = document.getElementById('supervisor-dropdown-menu');
             const supSearch = document.getElementById('supervisor-dropdown-search');
-            const supOptionsList = document.getElementById('supervisor-options-list');
-            const supSelectAll = document.getElementById('btn-sup-select-all');
-            const supClearAll = document.getElementById('btn-sup-clear-all');
+            const supList = document.getElementById('supervisor-options-list');
 
-            if (supBtn && supMenu) {
-                supBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    const isHidden = supMenu.classList.contains('hidden');
-                    supMenu.classList.toggle('hidden', !isHidden);
-                    supBtn.setAttribute('aria-expanded', String(isHidden));
-                    if (isHidden && supSearch) { supSearch.value = ''; populateFilters(); supSearch.focus(); }
-                });
-                document.addEventListener('click', (e) => {
-                    const wrapper = document.getElementById('supervisor-multiselect-wrapper');
-                    if (wrapper && !wrapper.contains(e.target)) {
-                        supMenu.classList.add('hidden');
-                        supBtn.setAttribute('aria-expanded', 'false');
-                    }
-                });
-                supSearch?.addEventListener('input', () => {
-                    const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                    const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                    renderSupervisorOptions(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]));
-                });
-                supOptionsList?.addEventListener('change', (e) => {
-                    if (e.target.classList.contains('sup-option-checkbox')) {
-                        const allChecks = Array.from(supOptionsList.querySelectorAll('.sup-option-checkbox'));
-                        const currentSet = new Set(AppState.filters.supervisores);
-                        allChecks.forEach(cb => cb.checked ? currentSet.add(cb.value) : currentSet.delete(cb.value));
-                        AppState.filters.supervisores = Array.from(currentSet);
-                        const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                        const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                        updateSupervisorDropdownLabel(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]));
-                        refreshDashboard();
-                    }
-                });
-                supSelectAll?.addEventListener('click', () => {
-                    const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                    const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                    const avail = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
-                    AppState.filters.supervisores = [...avail];
-                    renderSupervisorOptions(avail);
-                    updateSupervisorDropdownLabel(avail);
-                    refreshDashboard();
-                });
-                supClearAll?.addEventListener('click', () => {
-                    const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                    const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                    const avail = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
-                    AppState.filters.supervisores = [];
-                    renderSupervisorOptions(avail);
-                    updateSupervisorDropdownLabel(avail);
-                    refreshDashboard();
-                });
-            }
-
-            document.getElementById('btn-clear-filters')?.addEventListener('click', resetAllFilters);
-
-            document.querySelectorAll('.sup-sortable').forEach(th => {
-                th.addEventListener('click', () => {
-                    const sortKey = th.dataset.supSort;
-                    if (AppState.supSort.key === sortKey) AppState.supSort.dir = AppState.supSort.dir === 'desc' ? 'asc' : 'desc';
-                    else { AppState.supSort.key = sortKey; AppState.supSort.dir = sortKey === 'supervisor' ? 'asc' : 'desc'; }
-                    renderSupervisorTable();
-                });
+            supBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = supMenu.classList.contains('hidden');
+                supMenu.classList.toggle('hidden', !isHidden);
+                supBtn.setAttribute('aria-expanded', String(isHidden));
+                if (isHidden && supSearch) supSearch.focus();
             });
-            document.getElementById('sup-table-search-input')?.addEventListener('input', (e) => {
+            document.addEventListener('click', (e) => {
+                const wrapper = document.getElementById('supervisor-multiselect-wrapper');
+                if (wrapper && !wrapper.contains(e.target)) {
+                    supMenu.classList.add('hidden');
+                    supBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+            supSearch.addEventListener('input', () => {
+                const { zona, sucursal } = AppState.filters;
+                const available = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor).filter(Boolean))]);
+                renderSupervisorOptions(available);
+            });
+            supList.addEventListener('change', (e) => {
+                if (!e.target.classList.contains('sup-option-checkbox')) return;
+                const { zona, sucursal } = AppState.filters;
+                const available = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor).filter(Boolean))]);
+                const checked = Array.from(supList.querySelectorAll('.sup-option-checkbox:checked')).map(cb => cb.value);
+                AppState.filters.supervisores = checked.length === available.length ? [] : checked;
+                updateSupervisorDropdownLabel(available);
+                refreshDashboard();
+            });
+            document.getElementById('btn-sup-select-all').addEventListener('click', () => {
+                const { zona, sucursal } = AppState.filters;
+                const available = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor).filter(Boolean))]);
+                AppState.filters.supervisores = [];
+                renderSupervisorOptions(available);
+                updateSupervisorDropdownLabel(available);
+                refreshDashboard();
+            });
+            document.getElementById('btn-sup-clear-all').addEventListener('click', () => {
+                const { zona, sucursal } = AppState.filters;
+                const available = sortSupervisorList([...new Set(AppState.records.filter(r => (zona === 'ALL' || r.zona === zona) && (sucursal === 'ALL' || r.sucursal === sucursal)).map(r => r.supervisor).filter(Boolean))]);
+                AppState.filters.supervisores = ['__NONE__'];
+                renderSupervisorOptions(available);
+                document.getElementById('supervisor-dropdown-label').textContent = 'Ninguno seleccionado';
+                refreshDashboard();
+            });
+
+            document.getElementById('filter-fecha').addEventListener('change', (e) => {
+                AppState.filters.fecha = e.target.value;
+                refreshDashboard();
+            });
+            document.getElementById('btn-clear-filters').addEventListener('click', resetAllFilters);
+            document.getElementById('sup-table-search-input').addEventListener('input', (e) => {
                 AppState.filters.supSearch = e.target.value;
                 renderSupervisorTable();
             });
-
-            document.querySelectorAll('.avi-sortable').forEach(th => {
-                th.addEventListener('click', () => {
-                    const sortKey = th.dataset.aviSort;
-                    if (AppState.aviSort.key === sortKey) AppState.aviSort.dir = AppState.aviSort.dir === 'desc' ? 'asc' : 'desc';
-                    else { AppState.aviSort.key = sortKey; AppState.aviSort.dir = ['nombre', 'supervisorText'].includes(sortKey) ? 'asc' : 'desc'; }
-                    renderDetalleAVITable();
-                });
-            });
-            document.getElementById('avi-search-input')?.addEventListener('input', (e) => {
+            document.getElementById('avi-search-input').addEventListener('input', (e) => {
                 AppState.filters.aviSearch = e.target.value;
                 AppState.aviPagination.currentPage = 1;
                 renderDetalleAVITable();
             });
-            document.getElementById('avi-page-size')?.addEventListener('change', (e) => {
+            document.getElementById('avi-page-size').addEventListener('change', (e) => {
                 AppState.aviPagination.pageSize = e.target.value;
                 AppState.aviPagination.currentPage = 1;
                 renderDetalleAVITable();
             });
-            document.getElementById('avi-pagination-controls')?.addEventListener('click', (e) => {
-                const btn = e.target.closest('.pg-btn');
-                if (btn && !btn.disabled) {
-                    AppState.aviPagination.currentPage = Number(btn.dataset.page);
-                    renderDetalleAVITable();
-                }
+
+            document.querySelectorAll('.sup-sortable').forEach(th => {
+                th.addEventListener('click', () => {
+                    const key = th.dataset.supSort;
+                    if (AppState.supSort.key === key) AppState.supSort.dir = AppState.supSort.dir === 'desc' ? 'asc' : 'desc';
+                    else { AppState.supSort.key = key; AppState.supSort.dir = key === 'supervisor' ? 'asc' : 'desc'; }
+                    document.querySelectorAll('.sup-sortable .sort-indicator').forEach(s => { s.textContent = '↕'; s.classList.add('text-blue-200'); });
+                    const ind = th.querySelector('.sort-indicator');
+                    if (ind) { ind.textContent = AppState.supSort.dir === 'desc' ? '↓' : '↑'; ind.classList.remove('text-blue-200'); }
+                    renderSupervisorTable();
+                });
             });
 
-            document.getElementById('cero-filter-zona')?.addEventListener('change', (e) => {
+            document.querySelectorAll('.avi-sortable').forEach(th => {
+                th.addEventListener('click', () => {
+                    const key = th.dataset.aviSort;
+                    if (AppState.aviSort.key === key) AppState.aviSort.dir = AppState.aviSort.dir === 'desc' ? 'asc' : 'desc';
+                    else { AppState.aviSort.key = key; AppState.aviSort.dir = (key === 'nombre' || key === 'supervisorText') ? 'asc' : 'desc'; }
+                    document.querySelectorAll('.avi-sortable .sort-indicator').forEach(s => { s.textContent = '↕'; s.classList.add('text-blue-200'); });
+                    const ind = th.querySelector('.sort-indicator');
+                    if (ind) { ind.textContent = AppState.aviSort.dir === 'desc' ? '↓' : '↑'; ind.classList.remove('text-blue-200'); }
+                    renderDetalleAVITable();
+                });
+            });
+
+            document.getElementById('avi-pagination-controls').addEventListener('click', (e) => {
+                const btn = e.target.closest('.pg-btn');
+                if (!btn || btn.disabled) return;
+                AppState.aviPagination.currentPage = Number(btn.dataset.page);
+                renderDetalleAVITable();
+            });
+
+            document.getElementById('cero-filter-zona').addEventListener('change', (e) => {
                 AppState.ceroFilters.zona = e.target.value;
                 AppState.ceroFilters.sucursal = 'ALL';
                 AppState.ceroFilters.supervisor = 'ALL';
                 populateCeroFilters();
                 renderVendedoresCeroTab();
             });
-            document.getElementById('cero-filter-sucursal')?.addEventListener('change', (e) => {
+            document.getElementById('cero-filter-sucursal').addEventListener('change', (e) => {
                 AppState.ceroFilters.sucursal = e.target.value;
                 AppState.ceroFilters.supervisor = 'ALL';
                 populateCeroFilters();
                 renderVendedoresCeroTab();
             });
-            document.getElementById('cero-filter-supervisor')?.addEventListener('change', (e) => {
+            document.getElementById('cero-filter-supervisor').addEventListener('change', (e) => {
                 AppState.ceroFilters.supervisor = e.target.value;
                 renderVendedoresCeroTab();
             });
-            document.getElementById('cero-criterio')?.addEventListener('change', (e) => {
+            document.getElementById('cero-criterio').addEventListener('change', (e) => {
                 AppState.ceroFilters.criterio = e.target.value;
                 renderVendedoresCeroTab();
             });
-            document.getElementById('cero-search-input')?.addEventListener('input', (e) => {
+            document.getElementById('cero-search-input').addEventListener('input', (e) => {
                 AppState.ceroFilters.search = e.target.value;
                 renderVendedoresCeroTab();
             });
-            document.getElementById('cero-btn-clear-filter')?.addEventListener('click', () => {
+            document.getElementById('cero-btn-clear-filter').addEventListener('click', () => {
                 AppState.ceroFilters = { zona: 'ALL', sucursal: 'ALL', supervisor: 'ALL', criterio: 'BOTH', search: '' };
-                const critEl = document.getElementById('cero-criterio');
-                const searchEl = document.getElementById('cero-search-input');
-                if (critEl) critEl.value = 'BOTH';
-                if (searchEl) searchEl.value = '';
+                document.getElementById('cero-criterio').value = 'BOTH';
+                document.getElementById('cero-search-input').value = '';
                 populateCeroFilters();
                 renderVendedoresCeroTab();
             });
 
-            document.getElementById('btn-export-full-png')?.addEventListener('click', () => exportSectionAsPNG(getActiveMainSectionId(), `Pulso_Diario_${AppState.activeTab}`));
-            document.getElementById('btn-export-av-zonas-png')?.addEventListener('click', () => exportSectionAsPNG('section-av-zonas', 'Detalle_AV_SAV_Zonas'));
-            document.getElementById('btn-export-av-suc-png')?.addEventListener('click', () => exportSectionAsPNG('section-av-sucursal', 'Detalle_AV_SAV_Sucursal'));
-            document.getElementById('btn-export-cap-zonas-png')?.addEventListener('click', () => exportSectionAsPNG('section-cap-zonas', 'Detalle_CAPTAS_Zonas'));
-            document.getElementById('btn-export-cap-suc-png')?.addEventListener('click', () => exportSectionAsPNG('section-cap-sucursal', 'Detalle_CAPTAS_Sucursal'));
-            document.getElementById('btn-export-sup-png')?.addEventListener('click', () => exportSectionAsPNG('section-detalle-supervisores', 'Resumen_Supervisores'));
-            document.getElementById('btn-export-avi-png')?.addEventListener('click', () => exportSectionAsPNG('section-detalle-avi', 'Detalle_AVI_Asesores'));
-            document.getElementById('btn-export-cero-png')?.addEventListener('click', () => exportSectionAsPNG('section-vendedores-cero', 'Nomina_Vendedores_en_0'));
+            document.getElementById('btn-export-full-png').addEventListener('click', () => exportSectionAsPNG(getActiveMainSectionId(), `Pulso_Diario_${AppState.activeTab}`));
+            document.getElementById('btn-export-av-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-av-zonas', 'Detalle_AV_SAV_Zonas'));
+            document.getElementById('btn-export-av-suc-png').addEventListener('click', () => exportSectionAsPNG('section-av-sucursal', 'Detalle_AV_SAV_Sucursal'));
+            document.getElementById('btn-export-cap-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-cap-zonas', 'Detalle_CAPTAS_Zonas'));
+            document.getElementById('btn-export-cap-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cap-sucursal', 'Detalle_CAPTAS_Sucursal'));
+            document.getElementById('btn-export-sup-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-supervisores', 'Resumen_Supervisores'));
+            document.getElementById('btn-export-avi-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-avi', 'Detalle_AVI_Asesores'));
+            document.getElementById('btn-export-cero-png').addEventListener('click', () => exportSectionAsPNG('section-vendedores-cero', 'Detalle_Vendedores_en_0'));
 
             const themeBtn = document.getElementById('btn-theme-toggle');
-            if (themeBtn) {
-                const savedTheme = localStorage.getItem('pulso_theme');
-                if (savedTheme === 'dark') document.documentElement.classList.add('dark');
-                themeBtn.addEventListener('click', () => {
-                    const isDark = document.documentElement.classList.toggle('dark');
-                    localStorage.setItem('pulso_theme', isDark ? 'dark' : 'light');
-                });
-            }
+            const savedTheme = localStorage.getItem('pulso_diario_theme');
+            if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+            themeBtn.addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                localStorage.setItem('pulso_diario_theme', isDark ? 'dark' : 'light');
+            });
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            initEventListeners();
+            initEvents();
             startAutoRefreshTimer();
             syncFromGoogleSheet({ silentToast: true });
         });
