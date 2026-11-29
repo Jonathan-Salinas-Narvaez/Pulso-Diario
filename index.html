@@ -383,7 +383,7 @@
                             Detalle AV/SAV Zonas
                         </h2>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                            Filas 5–10 • No afectada por filtros • Ordenada por Cumpl. Acum
+                            Consolidado por Zona • No afectada por filtros • Ordenada por Cumpl. Acum
                         </span>
                     </div>
                     <button id="btn-export-av-zonas-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -2369,68 +2369,40 @@
             });
         }
 
-        function buildAvSavZonasTableData(worksheet, allRows, branchAggAll) {
+        function buildAvSavZonasTableData(allRows, branchAggAll) {
             const orderedZones = ['SANTIAGO', 'CENTRO', 'NORTE', 'SUR'];
-            const zoneRows = [];
+            const zoneRows = orderedZones.map(z => {
+                const explicit = allRows.find(r => r.isZonaOrTotal && r.sucursal === z);
+                const fromBranches = branchAggAll.filter(b => b.zona === z);
+                const ventaTotal = explicit ? explicit.ventaTotal : fromBranches.reduce((s, b) => s + b.ventaTotal, 0);
+                const metaAcum = explicit ? explicit.metaAcum : fromBranches.reduce((s, b) => s + b.metaAcum, 0);
+                const trxTotales = explicit ? explicit.trxTotales : fromBranches.reduce((s, b) => s + b.trxTotales, 0);
+                const derivados = explicit ? explicit.derivados : fromBranches.reduce((s, b) => s + b.derivados, 0);
+                const avSavBR = explicit ? explicit.avSavBR : fromBranches.reduce((s, b) => s + b.avSavBR, 0);
+                const pctEnCero = explicit
+                    ? explicit.pctEnCero
+                    : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.pctEnCero, 0) / fromBranches.length : 0);
+                const cumpl = explicit && explicit.cumpMes > 0
+                    ? explicit.cumpMes
+                    : (metaAcum > 0 ? (ventaTotal / metaAcum) * 100 : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.cumpl, 0) / fromBranches.length : 0));
 
-            if (worksheet) {
-                const matrix = XLSX.utils.sheet_to_json(worksheet, { header: 1, raw: true, defval: '', blankrows: true });
-                for (let r = 4; r <= 9 && r < matrix.length; r++) {
-                    const row = matrix[r];
-                    if (!Array.isArray(row) || row.every(c => String(c ?? '').trim() === '')) continue;
-
-                    const zonaCell = String(row[3] ?? row[1] ?? row[2] ?? row[0] ?? '').trim().toUpperCase();
-                    const cleanZona = zonaCell.replace(/^TOTAL\s+/i, '').trim();
-                    if (!ZONA_ONLY_SET.has(cleanZona)) continue;
-
-                    const ventaTotal = parseNumberFlexible(row[20]);
-                    const metaAcum = parseNumberFlexible(row[21]);
-                    const cumpAcum = parsePctCell(row[22]);
-                    const trxTotales = parseNumberFlexible(row[24]);
-                    const derivados = parseNumberFlexible(row[26]);
-                    const pctEnCero = parsePctCell(row[28]);
-                    const avSavBR = parseNumberFlexible(row[53]);
-
-                    zoneRows.push({
-                        label: cleanZona,
-                        ventaTotal,
-                        metaAcum,
-                        cumpl: cumpAcum > 0 ? cumpAcum : (metaAcum > 0 ? (ventaTotal / metaAcum) * 100 : 0),
-                        trxTotales,
-                        derivados,
-                        avSavBR,
-                        pctEnCero
-                    });
-                }
-            }
-
-            if (zoneRows.length === 0) {
-                for (const z of orderedZones) {
-                    const explicit = allRows.find(r => r.isZonaOrTotal && r.sucursal === z);
-                    const fromBranches = branchAggAll.filter(b => b.zona === z);
-                    const ventaTotal = explicit ? explicit.ventaTotal : fromBranches.reduce((s, b) => s + b.ventaTotal, 0);
-                    const metaAcum = explicit ? explicit.metaAcum : fromBranches.reduce((s, b) => s + b.metaAcum, 0);
-                    const trxTotales = explicit ? explicit.trxTotales : fromBranches.reduce((s, b) => s + b.trxTotales, 0);
-                    const derivados = explicit ? explicit.derivados : fromBranches.reduce((s, b) => s + b.derivados, 0);
-                    const avSavBR = explicit ? explicit.avSavBR : fromBranches.reduce((s, b) => s + b.avSavBR, 0);
-                    const pctEnCero = explicit ? explicit.pctEnCero : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.pctEnCero, 0) / fromBranches.length : 0);
-                    const cumpl = explicit && explicit.cumplMes > 0
-                        ? explicit.cumplMes
-                        : (metaAcum > 0 ? (ventaTotal / metaAcum) * 100 : 0);
-
-                    zoneRows.push({ label: z, ventaTotal, metaAcum, cumpl, trxTotales, derivados, avSavBR, pctEnCero });
-                }
-            }
+                return { label: z, ventaTotal, metaAcum, cumpl, trxTotales, derivados, avSavBR, pctEnCero };
+            });
 
             zoneRows.sort((a, b) => b.cumpl - a.cumpl);
 
-            const sumVenta = zoneRows.reduce((s, z) => s + z.ventaTotal, 0);
-            const sumMeta = zoneRows.reduce((s, z) => s + z.metaAcum, 0);
-            const sumTrx = zoneRows.reduce((s, z) => s + z.trxTotales, 0);
-            const sumDerivados = zoneRows.reduce((s, z) => s + z.derivados, 0);
-            const sumBR = zoneRows.reduce((s, z) => s + z.avSavBR, 0);
-            const totalCumpl = sumMeta > 0 ? (sumVenta / sumMeta) * 100 : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.cumpl, 0) / zoneRows.length : 0);
-            const totalCero = zoneRows.length ? zoneRows.reduce((s, z) => s + z.pctEnCero, 0) / zoneRows.length : 0;
+            const explicitTotal = allRows.find(r => r.isZonaOrTotal && r.sucursal === 'TOTAL');
+            const sumVenta = explicitTotal ? explicitTotal.ventaTotal : zoneRows.reduce((s, z) => s + z.ventaTotal, 0);
+            const sumMeta = explicitTotal ? explicitTotal.metaAcum : zoneRows.reduce((s, z) => s + z.metaAcum, 0);
+            const sumTrx = explicitTotal ? explicitTotal.trxTotales : zoneRows.reduce((s, z) => s + z.trxTotales, 0);
+            const sumDerivados = explicitTotal ? explicitTotal.derivados : zoneRows.reduce((s, z) => s + z.derivados, 0);
+            const sumBR = explicitTotal ? explicitTotal.avSavBR : zoneRows.reduce((s, z) => s + z.avSavBR, 0);
+            const totalCumpl = explicitTotal && explicitTotal.cumpMes > 0
+                ? explicitTotal.cumpMes
+                : (sumMeta > 0 ? (sumVenta / sumMeta) * 100 : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.cumpl, 0) / zoneRows.length : 0));
+            const totalCero = explicitTotal && explicitTotal.pctEnCero > 0
+                ? explicitTotal.pctEnCero
+                : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.pctEnCero, 0) / zoneRows.length : 0);
 
             return {
                 rows: zoneRows,
@@ -2493,7 +2465,7 @@
                 document.getElementById('av-kpi4-detail').textContent = `% Tasa: ${formatPct(k4.tasa)} | Derivados: ${formatInt(k4.derivados)}`;
             }
 
-            const zoneData = buildAvSavZonasTableData(AppState.avSavWorksheet, AppState.avSavRows, allBranches);
+            const zoneData = buildAvSavZonasTableData(AppState.avSavRows, allBranches);
             document.getElementById('av-zonas-tbody').innerHTML = zoneData.rows.map(z => `
                 <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.label}</td>
@@ -3536,6 +3508,8 @@
                 document.getElementById('av-filter-zona').value = 'ALL';
                 renderAvSavTab();
             });
+            document.getElementById('btn-export-av-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-av-zonas', 'Detalle_AV_SAV_Zonas'));
+            document.getElementById('btn-export-av-suc-png').addEventListener('click', () => exportSectionAsPNG('section-av-sucursal', 'Detalle_AV_SAV_Sucursal'));
 
             document.getElementById('cap-filter-zona').addEventListener('change', (e) => {
                 AppState.capZonaFilter = e.target.value;
@@ -3546,6 +3520,8 @@
                 document.getElementById('cap-filter-zona').value = 'ALL';
                 renderCaptacionTab();
             });
+            document.getElementById('btn-export-cap-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-cap-zonas', 'Detalle_CAPTAS_Zonas'));
+            document.getElementById('btn-export-cap-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cap-sucursal', 'Detalle_CAPTAS_Sucursal'));
 
             document.getElementById('filter-zona').addEventListener('change', (e) => {
                 AppState.filters.zona = e.target.value;
@@ -3560,62 +3536,70 @@
                 populateFilters();
                 refreshDashboard();
             });
+
+            const supDropdownBtn = document.getElementById('btn-supervisor-dropdown');
+            const supDropdownMenu = document.getElementById('supervisor-dropdown-menu');
+            const supDropdownWrapper = document.getElementById('supervisor-multiselect-wrapper');
+            const supSearchInput = document.getElementById('supervisor-dropdown-search');
+
+            supDropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                supDropdownMenu.classList.toggle('hidden');
+                if (!supDropdownMenu.classList.contains('hidden')) supSearchInput.focus();
+            });
+            document.addEventListener('click', (e) => {
+                if (!supDropdownWrapper.contains(e.target)) supDropdownMenu.classList.add('hidden');
+            });
+            supSearchInput.addEventListener('input', () => {
+                const bySuc = AppState.records.filter(r =>
+                    (AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona) &&
+                    (AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal)
+                );
+                renderSupervisorOptions(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]));
+            });
+            document.getElementById('supervisor-options-list').addEventListener('change', (e) => {
+                if (!e.target.classList.contains('sup-option-checkbox')) return;
+                const val = e.target.value;
+                if (e.target.checked) {
+                    if (!AppState.filters.supervisores.includes(val)) AppState.filters.supervisores.push(val);
+                } else {
+                    AppState.filters.supervisores = AppState.filters.supervisores.filter(s => s !== val);
+                }
+                const bySuc = AppState.records.filter(r =>
+                    (AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona) &&
+                    (AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal)
+                );
+                updateSupervisorDropdownLabel(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]));
+                refreshDashboard();
+            });
+            document.getElementById('btn-sup-select-all').addEventListener('click', () => {
+                const bySuc = AppState.records.filter(r =>
+                    (AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona) &&
+                    (AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal)
+                );
+                const available = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
+                AppState.filters.supervisores = [];
+                renderSupervisorOptions(available);
+                updateSupervisorDropdownLabel(available);
+                refreshDashboard();
+            });
+            document.getElementById('btn-sup-clear-all').addEventListener('click', () => {
+                const bySuc = AppState.records.filter(r =>
+                    (AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona) &&
+                    (AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal)
+                );
+                const available = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
+                AppState.filters.supervisores = [];
+                renderSupervisorOptions(available);
+                updateSupervisorDropdownLabel(available);
+                refreshDashboard();
+            });
+
             document.getElementById('filter-fecha').addEventListener('change', (e) => {
                 AppState.filters.fecha = e.target.value;
                 refreshDashboard();
             });
             document.getElementById('btn-clear-filters').addEventListener('click', resetAllFilters);
-
-            const supDropdownBtn = document.getElementById('btn-supervisor-dropdown');
-            const supDropdownMenu = document.getElementById('supervisor-dropdown-menu');
-            const supDropdownSearch = document.getElementById('supervisor-dropdown-search');
-            const supOptionsList = document.getElementById('supervisor-options-list');
-
-            supDropdownBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const isHidden = supDropdownMenu.classList.contains('hidden');
-                supDropdownMenu.classList.toggle('hidden', !isHidden);
-                supDropdownBtn.setAttribute('aria-expanded', String(isHidden));
-                if (isHidden && supDropdownSearch) supDropdownSearch.focus();
-            });
-            document.addEventListener('click', (e) => {
-                const wrapper = document.getElementById('supervisor-multiselect-wrapper');
-                if (wrapper && !wrapper.contains(e.target)) {
-                    supDropdownMenu.classList.add('hidden');
-                    supDropdownBtn.setAttribute('aria-expanded', 'false');
-                }
-            });
-            supDropdownSearch.addEventListener('input', () => {
-                const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                renderSupervisorOptions(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]));
-            });
-            supOptionsList.addEventListener('change', (e) => {
-                if (e.target.classList.contains('sup-option-checkbox')) {
-                    const checkedVals = Array.from(supOptionsList.querySelectorAll('.sup-option-checkbox:checked')).map(cb => cb.value);
-                    const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                    const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                    const availableSups = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
-                    AppState.filters.supervisores = checkedVals.length === availableSups.length ? [] : checkedVals;
-                    updateSupervisorDropdownLabel(availableSups);
-                    refreshDashboard();
-                }
-            });
-            document.getElementById('btn-sup-select-all').addEventListener('click', () => {
-                AppState.filters.supervisores = [];
-                const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
-                const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
-                const availableSups = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor).filter(Boolean))]);
-                renderSupervisorOptions(availableSups);
-                updateSupervisorDropdownLabel(availableSups);
-                refreshDashboard();
-            });
-            document.getElementById('btn-sup-clear-all').addEventListener('click', () => {
-                supOptionsList.querySelectorAll('.sup-option-checkbox').forEach(cb => cb.checked = false);
-                AppState.filters.supervisores = ['__NONE__'];
-                updateSupervisorDropdownLabel([]);
-                refreshDashboard();
-            });
 
             document.getElementById('sup-table-search-input').addEventListener('input', (e) => {
                 AppState.filters.supSearch = e.target.value;
@@ -3624,8 +3608,10 @@
             document.querySelectorAll('.sup-sortable').forEach(th => {
                 th.addEventListener('click', () => {
                     const key = th.dataset.supSort;
-                    AppState.supSort.dir = (AppState.supSort.key === key && AppState.supSort.dir === 'desc') ? 'asc' : 'desc';
-                    AppState.supSort.key = key;
+                    if (AppState.supSort.key === key) AppState.supSort.dir = AppState.supSort.dir === 'asc' ? 'desc' : 'asc';
+                    else { AppState.supSort.key = key; AppState.supSort.dir = 'desc'; }
+                    document.querySelectorAll('.sup-sortable .sort-indicator').forEach(el => el.textContent = '↕');
+                    th.querySelector('.sort-indicator').textContent = AppState.supSort.dir === 'asc' ? '↑' : '↓';
                     renderSupervisorTable();
                 });
             });
@@ -3643,17 +3629,18 @@
             document.querySelectorAll('.avi-sortable').forEach(th => {
                 th.addEventListener('click', () => {
                     const key = th.dataset.aviSort;
-                    AppState.aviSort.dir = (AppState.aviSort.key === key && AppState.aviSort.dir === 'desc') ? 'asc' : 'desc';
-                    AppState.aviSort.key = key;
+                    if (AppState.aviSort.key === key) AppState.aviSort.dir = AppState.aviSort.dir === 'asc' ? 'desc' : 'asc';
+                    else { AppState.aviSort.key = key; AppState.aviSort.dir = 'desc'; }
+                    document.querySelectorAll('.avi-sortable .sort-indicator').forEach(el => el.textContent = '↕');
+                    th.querySelector('.sort-indicator').textContent = AppState.aviSort.dir === 'asc' ? '↑' : '↓';
                     renderDetalleAVITable();
                 });
             });
             document.getElementById('avi-pagination-controls').addEventListener('click', (e) => {
                 const btn = e.target.closest('.pg-btn');
-                if (btn && !btn.disabled) {
-                    AppState.aviPagination.currentPage = Number(btn.dataset.page);
-                    renderDetalleAVITable();
-                }
+                if (!btn || btn.disabled) return;
+                AppState.aviPagination.currentPage = Number(btn.dataset.page);
+                renderDetalleAVITable();
             });
 
             document.getElementById('cero-filter-zona').addEventListener('change', (e) => {
@@ -3681,24 +3668,26 @@
                 populateCeroFilters();
                 renderVendedoresCeroTab();
             });
+            document.getElementById('btn-export-cero-png').addEventListener('click', () => exportSectionAsPNG('section-vendedores-cero', 'Detalle_Vendedores_en_0'));
 
             document.getElementById('btn-export-full-png').addEventListener('click', () => {
-                const activeMap = {
-                    'av-sav': ['tab-panel-av-sav', 'Pulso_Diario_AV_SAV'],
-                    'captacion': ['tab-panel-captacion', 'Pulso_Diario_Captacion'],
-                    'supervisor': ['dashboard-main-container', 'Pulso_Diario_Supervisor_Vendedor'],
-                    'vendedores-cero': ['tab-panel-vendedores-cero', 'Pulso_Diario_Vendedores_En_0']
+                const targetMap = {
+                    'av-sav': ['tab-panel-av-sav', 'Pulso_AV_SAV_Sucursal_Zona'],
+                    'captacion': ['tab-panel-captacion', 'Pulso_Captacion_Sucursal_Zona'],
+                    'supervisor': ['dashboard-main-container', 'Reporte_Supervisor_Vendedor'],
+                    'vendedores-cero': ['tab-panel-vendedores-cero', 'Detalle_Vendedores_en_0']
                 };
-                const [id, prefix] = activeMap[AppState.activeTab] || activeMap['av-sav'];
-                exportSectionAsPNG(id, prefix);
+                const target = targetMap[AppState.activeTab] || targetMap['av-sav'];
+                exportSectionAsPNG(target[0], target[1]);
             });
-            document.getElementById('btn-export-av-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-av-zonas', 'Pulso_Diario_AV_SAV_Zonas'));
-            document.getElementById('btn-export-av-suc-png').addEventListener('click', () => exportSectionAsPNG('section-av-sucursal', 'Pulso_Diario_AV_SAV_Sucursal'));
-            document.getElementById('btn-export-cap-zonas-png').addEventListener('click', () => exportSectionAsPNG('section-cap-zonas', 'Pulso_Diario_Captacion_Zonas'));
-            document.getElementById('btn-export-cap-suc-png').addEventListener('click', () => exportSectionAsPNG('section-cap-sucursal', 'Pulso_Diario_Captacion_Sucursal'));
-            document.getElementById('btn-export-sup-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-supervisores', 'Pulso_Diario_Resumen_Supervisores'));
-            document.getElementById('btn-export-avi-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-avi', 'Pulso_Diario_Detalle_AVI'));
-            document.getElementById('btn-export-cero-png').addEventListener('click', () => exportSectionAsPNG('section-vendedores-cero', 'Pulso_Diario_Vendedores_En_0'));
+            document.getElementById('btn-export-sup-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-supervisores', 'Resumen_Supervisores'));
+            document.getElementById('btn-export-avi-png').addEventListener('click', () => exportSectionAsPNG('section-detalle-avi', 'Detalle_AVI_Asesores'));
+
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && GoogleSheetConfig.lastSourceMode === 'gsheet' && Number(GoogleSheetConfig.autoRefreshMinutes) > 0) {
+                    syncFromGoogleSheet({ silentToast: true });
+                }
+            });
 
             startAutoRefreshTimer();
             await syncFromGoogleSheet({ silentToast: true });
