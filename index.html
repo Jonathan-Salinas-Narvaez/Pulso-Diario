@@ -712,9 +712,6 @@
                             <span id="header-c4-badge" class="hidden inline-flex items-center px-2.5 py-1 rounded bg-amber-400/20 border border-amber-300/40 text-[11px] font-semibold text-amber-100">
                                 -
                             </span>
-                            <span id="header-corte-badge" class="inline-flex items-center px-2.5 py-1 rounded bg-white/10 border border-white/20 text-[11px] font-semibold uppercase tracking-wider text-blue-100">
-                                Corte: Actual
-                            </span>
                             <span id="header-rows-count" class="inline-flex items-center px-2.5 py-1 rounded bg-white/10 border border-white/20 text-[11px] font-semibold uppercase tracking-wider text-blue-100">
                                 0 filas
                             </span>
@@ -1046,7 +1043,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                PULSO DIARIO • SEGUIMIENTO ASESORES SIN ACTIVACIÓN / SIN VENTA
+                                PULSO DIARIO • SEGUIMIENTO ASESORES EN 0
                             </p>
                             <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 Detalle Vendedores en 0
@@ -1123,9 +1120,6 @@
                     <div>
                         <label for="cero-criterio" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">CRITERIO EN 0</label>
                         <select id="cero-criterio" class="w-full min-h-[42px] rounded-md border-2 border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-medium text-xs sm:text-sm px-3 py-2 leading-normal focus:outline-none focus:ring-2 focus:ring-[#0b2545]">
-                            <option value="BOTH">Sin Activadas TR y Sin Venta AV+SAV</option>
-                            <option value="OFERTAS_TR_POS">Ofertas TR &gt; 0 (En 0 Activadas TR y Venta)</option>
-                            <option value="VISITAS_OF_POS">Visitas of Total &gt; 0 (En 0 Activadas TR y Venta)</option>
                             <option value="OFERTAS_TR_POS_ACT_ZERO">Ofertas TR &gt; 0 (Activadas TR = 0)</option>
                             <option value="VISITAS_OF_POS_VENTA_ZERO">Visitas of Total &gt; 0 (Venta AV+SAV = $ 0)</option>
                         </select>
@@ -3145,7 +3139,6 @@
             const zonaTxt = AppState.filters.zona !== 'ALL' ? AppState.filters.zona : 'TODAS';
             const sucTxt = AppState.filters.sucursal !== 'ALL' ? AppState.filters.sucursal : 'TODAS';
             document.getElementById('header-zona-sucursal').textContent = `Zona: ${zonaTxt} | Sucursal: ${sucTxt}`;
-            document.getElementById('header-corte-badge').textContent = AppState.filters.fecha !== 'ALL' ? `Corte: ${AppState.filters.fecha}` : (AppState.corteLabel ? `Corte: ${AppState.corteLabel}` : 'Corte: Actual');
             document.getElementById('header-rows-count').textContent = `${formatInt(rows.length)} filas`;
 
             const activadasTR = rows.reduce((s, r) => s + r.activadasTR, 0);
